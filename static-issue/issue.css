@@ -1,0 +1,38 @@
+/* Jira issue context panel. Atlassian design tokens follow the host's light or dark theme. */
+:root {
+  --text: var(--ds-text, #172b4d); --sub: var(--ds-text-subtle, #44546f); --faint: var(--ds-text-subtlest, #626f86);
+  --rule: var(--ds-border, #091e4224); --surface: var(--ds-surface, #fff); --raised: var(--ds-background-neutral-subtle, transparent);
+  --link: var(--ds-link, #0c66e4); --warn-bg: var(--ds-background-warning, #fff7d6); --warn: var(--ds-text-warning, #a54800);
+  --info-bg: var(--ds-background-information, #e9f2ff); --info: var(--ds-text-information, #0055cc);
+  --ok: var(--ds-text-success, #216e4e); --danger: var(--ds-text-danger, #ae2e24);
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text);
+}
+body { margin: 0; background: transparent; }
+main { display: grid; gap: 12px; padding: 4px 2px 8px; }
+h2 { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.3; }
+h3 { margin: 0 0 4px; color: var(--faint); font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+p { margin: 0; }
+.muted { color: var(--sub); }
+.small { color: var(--faint); font-size: 12px; }
+.link-group { display: grid; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+.link-group:last-of-type { border-bottom: 0; }
+.decision { display: grid; gap: 6px; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.lozenge { display: inline-block; padding: 0 5px; border-radius: 3px; font-size: 11px; font-weight: 700; line-height: 16px; text-transform: uppercase; }
+.lozenge[data-state=ACTIVE] { background: var(--ds-background-success, #dcfff1); color: var(--ok); }
+.lozenge[data-state=DRAFT] { background: var(--ds-background-neutral, #091e420f); color: var(--sub); }
+.lozenge[data-state=SUPERSEDED], .lozenge[data-state=ARCHIVED] { background: var(--ds-background-danger, #ffeceb); color: var(--danger); }
+.rationale { white-space: pre-wrap; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 0; font-size: 13px; }
+dt { color: var(--faint); }
+dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.notice { padding: 8px 10px; border-radius: 4px; font-size: 13px; }
+.notice.warn { background: var(--warn-bg); color: var(--warn); }
+.notice.info { background: var(--info-bg); color: var(--info); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+button { min-height: 32px; padding: 4px 12px; border: 1px solid var(--rule); border-radius: 4px; background: var(--surface); color: var(--text); font: inherit; font-weight: 500; cursor: pointer; }
+button:hover { background: var(--ds-background-neutral-subtle-hovered, #091e420f); }
+button:focus-visible { outline: 2px solid var(--ds-border-focused, #388bff); outline-offset: 2px; }
+button.primary { border-color: transparent; background: var(--ds-background-brand-bold, #0c66e4); color: var(--ds-text-inverse, #fff); }
+button.primary:hover { background: var(--ds-background-brand-bold-hovered, #0055cc); }
+ul { margin: 0; padding-left: 18px; }

@@ -1,0 +1,45 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createWorkspace,mutate,graph,preview} from '../src/domain.ts';
+import {portalCommand,portalProjection,portalAccess,recordAccess,assertPortalRequest,assertImpactAccess} from '../src/portals.ts';
+const context=actor=>({actor,id:crypto.randomUUID(),now:'2026-12-03T00:00:00Z'});
+test('restricted recursive canvases share a single authorized record and hide adjacent confidential data',()=>{
+  const s=createWorkspace('Organization',context('admin'));
+  const act=(op,input)=>mutate(s,op,input,context('admin'));
+  act('member',{account:'reader',role:'editor'});
+  const repo=act('initiative',{title:'Delivery'});
+  const secret=act('decision',{title:'Confidential decision',initiative:repo});
+  const shared=act('action',{title:'Shared delivery action',initiative:repo});
+  const portal=(op,input)=>portalCommand(s,op,input,context('admin'));
+  const parent=portal('portal',{title:'Restricted area',members:[]});
+  const child=portal('portal',{title:'Nested canvas',portal:parent});
+  assert.equal(portalAccess(s,'reader',child),false);
+  assert.equal(Object.keys(portalProjection(s,'reader').collaboration.portals.nodes).length,0);
+  portal('portalPlace',{record:secret,portal:child});
+  portal('portalPlace',{record:shared,portal:child});
+  const privateRepo=act('initiative',{title:'Private repository'});
+  portal('portalPlace',{record:privateRepo,portal:child});
+  s.collaboration.rules['private-rule']={id:'private-rule',initiative:privateRepo,severity:'BLOCKING',
+    revision:1,enabled:true,rule:{kind:'REVIEWER_MIN',count:2}};
+  portal('portalReference',{record:shared});
+  portal('portalShare',{record:shared,members:['reader']});
+  assert.deepEqual(portalProjection(s,'admin').collaboration.portals.shares[shared],['reader'],
+    'An authorized sharing manager receives the persisted recipients');
+  act('edge',{kind:'DEPENDS_ON',from:shared,to:secret});
+  const visible=portalProjection(s,'reader');
+  assert.equal(visible.actions[shared].title,'Shared delivery action');
+  assert.equal(visible.decisions[secret],undefined);
+  assert.deepEqual(visible.collaboration.portals.shares,{},'A snapshot recipient cannot inspect sharing grants');
+  assert.equal(visible.collaboration.rules['private-rule'],undefined);
+  assert.equal(JSON.stringify(visible).includes('Confidential decision'),false);
+  assert.equal(graph(visible).some(edge=>edge.from===shared&&edge.to===secret),false);
+  assert.equal(recordAccess(s,'reader',shared),true);
+  assert.equal(recordAccess(s,'reader',shared,true),false);
+  assert.throws(()=>assertPortalRequest(s,'reader',{record:secret},false),/unavailable/);
+  assert.throws(()=>assertPortalRequest(s,'reader',{record:shared},true),/unavailable/);
+  assert.throws(()=>assertImpactAccess(s,'reader',{impact:[{id:secret}],constraints:[],structured:[]}),/unavailable/);
+  assert.deepEqual(visible.collaboration.portals.references.root,[shared]);
+  assert.equal(Object.keys(s.actions).length,1);
+  portal('portalShare',{record:shared,members:[]});
+  assert.equal(portalProjection(s,'reader').actions[shared],undefined);
+});

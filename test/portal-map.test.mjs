@@ -1,0 +1,36 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createWorkspace,mutate} from '../src/domain.ts';
+import {portalCommand,portalDependencyEdges,portalProjection} from '../src/portals.ts';
+import {aggregatePortalEdges} from '../src/portal-map.ts';
+const ctx=actor=>({actor,id:crypto.randomUUID(),now:'2026-12-05T00:00:00Z'});
+test('Portal aggregates use actual authorized dependencies and exclude restricted counts',()=>{
+ const s=createWorkspace('Company',ctx('owner'));
+ const act=(op,data)=>mutate(s,op,data,ctx('owner'));
+ act('member',{account:'reader',role:'editor'});
+ const portal=(title,parent,members)=>portalCommand(s,'portal',{title,portal:parent,members},ctx('owner'));
+ const a=portal('Engineering'),nested=portal('Platform',a),b=portal('Operations'),secret=portal('Private',undefined,[]);
+ const init=act('initiative',{title:'Work'});
+ const record=(title,home)=>{const id=act('action',{title,initiative:init});portalCommand(s,'portalPlace',{record:id,portal:home},ctx('owner'));return id;};
+ const x=record('Build',nested),y=record('Ship',b),z=record('Confidential',secret);
+ act('edge',{kind:'DEPENDS_ON',from:x,to:y});act('edge',{kind:'DEPENDS_ON',from:z,to:y});
+ portalCommand(s,'portalReference',{record:x,portal:b},ctx('owner'));
+ portalCommand(s,'portalShare',{record:z,members:['reader']},ctx('owner'));
+ const visible=portalProjection(s,'reader'),edges=portalDependencyEdges(s,'reader');
+ const root=aggregatePortalEdges(visible.collaboration.portals,edges,'');
+ assert.equal(root.length,1);assert.equal(root[0].from,a);assert.equal(root[0].to,b);
+ assert.equal(root[0].dependencies.length,1);assert.equal(root[0].dependencies[0].from,x);
+ assert.equal(JSON.stringify(edges).includes(z),false);assert.equal(JSON.stringify(edges).includes(secret),false);
+ const before=JSON.stringify(root);delete s.actions[z];delete s.collaboration.portals.nodes[secret];
+ assert.equal(JSON.stringify(aggregatePortalEdges(visible.collaboration.portals,portalDependencyEdges(s,'reader'),'')),before);
+ assert.deepEqual(aggregatePortalEdges(visible.collaboration.portals,edges,b),[]);
+});
+test('Portal colors are validated, authorized and omitted with restricted Portals',()=>{
+ const s=createWorkspace('Company',ctx('owner'));mutate(s,'member',{account:'reader',role:'editor'},ctx('owner'));
+ const id=portalCommand(s,'portal',{title:'Private',members:[]},ctx('owner'));
+ assert.throws(()=>portalCommand(s,'portalColor',{record:id,color:'blue'},ctx('reader')),/unavailable/);
+ assert.throws(()=>portalCommand(s,'portalColor',{record:id,color:'url(secret)'},ctx('owner')),/color/);
+ portalCommand(s,'portalColor',{record:id,color:'blue'},ctx('owner'));
+ assert.equal(s.collaboration.portals.nodes[id].color,'blue');
+ assert.equal(portalProjection(s,'reader').collaboration.portals.nodes[id],undefined);
+});

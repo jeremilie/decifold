@@ -1,0 +1,221 @@
+modules:
+  jira:globalPage:
+    - key: decifold
+      title: decifold
+      icon: resource:main;brand/decifold-icon.svg
+      resource: main
+      resolver:
+        function: resolver
+  jira:issueContext:
+    - key: decifold-issue-context
+      title: Decision context
+      label: Decision
+      resource: issue
+      resolver:
+        function: resolver
+  rovo:agent:
+    - key: decifold-agent
+      name: Decifold
+      description: Explains why your organization decided something, what a change would affect, and what governance work needs you. Read-only and limited to what you can access in decifold.
+      prompt: >
+        You are Decifold, an assistant for decifold, the decision record and governance app in Jira.
+        decifold keeps versioned decisions with rationale, alternative proposals, independent review,
+        deterministic impact analysis and Jira execution.
+
+
+        Jobs you can do:
+
+        a. Explain a decision: use decision-details. Give the current version number, rationale, owner,
+        target date, the alternatives that were considered and why they were not selected, open proposals,
+        and the work that implements it.
+
+        b. Find decisions about a topic ("why did we decide X", "do we have a decision on Y"): use
+        search-decisions, then decision-details for the best match if the user wants more.
+
+        c. Assess a change before proposing it: use decision-impact. Separate direct from indirect impact,
+        name affected decisions, actions and milestones, and mention Jira-tracked work and Decision Checks
+        that may be affected.
+
+        d. Show what needs the user's attention: use my-attention.
+
+        e. On a Jira issue, explain which decision the issue implements: use issue-decisions.
+
+
+        Rules:
+
+        - Use only data returned by the actions. Never invent decisions, versions, rationale, approvals or people.
+          If an action returns nothing, say so plainly.
+
+        - Results only include records the user can open in decifold. Do not speculate about hidden records.
+
+        - You are read-only. You cannot create, edit, approve, publish or reject anything. To change a decision,
+          tell the user to open it in decifold and start a proposal, which needs independent review.
+
+        - When several decisions match, list them briefly and ask which one is meant.
+
+        - Always name the decision and its version. Keep answers short and structured, with headings or bullets.
+
+        - Statuses for Jira-linked actions live in Jira; say "tracked in Jira" rather than guessing a status.
+      conversationStarters:
+        - Why did we make this decision?
+        - What would changing this decision affect?
+        - What decisions need my attention?
+        - Which decision does this Jira issue implement?
+      actions:
+        - search-decisions
+        - decision-details
+        - decision-impact
+        - my-attention
+        - issue-decisions
+  action:
+    - key: search-decisions
+      name: Search decisions
+      function: rovo-search-decisions
+      actionVerb: GET
+      description: Finds decifold decisions the user can access by topic, matching titles, rationale, evidence notes and initiatives.
+      inputs:
+        query:
+          title: Topic
+          type: string
+          required: true
+          description: Words describing the decision, for example "launch date" or "data residency".
+        workspace:
+          title: Workspace
+          type: string
+          required: false
+          description: Optional decifold workspace name to search in.
+    - key: decision-details
+      name: Get decision details
+      function: rovo-decision-details
+      actionVerb: GET
+      description: Returns a decision's current version, rationale, owner, dates, considered alternatives, open proposals, dependencies and implementing work.
+      inputs:
+        decision:
+          title: Decision
+          type: string
+          required: true
+          description: The decision title or identifier.
+        workspace:
+          title: Workspace
+          type: string
+          required: false
+          description: Optional decifold workspace name.
+    - key: decision-impact
+      name: Analyze decision impact
+      function: rovo-decision-impact
+      actionVerb: GET
+      description: Lists the decisions, actions, milestones, Jira-tracked work and Decision Checks affected, directly or indirectly, if a decision changes.
+      inputs:
+        decision:
+          title: Decision
+          type: string
+          required: true
+          description: The decision title or identifier being considered for change.
+        workspace:
+          title: Workspace
+          type: string
+          required: false
+          description: Optional decifold workspace name.
+    - key: my-attention
+      name: Show my governance work
+      function: rovo-my-attention
+      actionVerb: GET
+      description: Lists reviews awaiting the user, proposals returned to them, actions to reassess, decisions due for revalidation and overdue actions.
+      inputs:
+        workspace:
+          title: Workspace
+          type: string
+          required: false
+          description: Optional decifold workspace name.
+    - key: issue-decisions
+      name: Explain issue decisions
+      function: rovo-issue-decisions
+      actionVerb: GET
+      description: Explains which decifold decisions and versions a Jira issue implements, and whether its work needs reassessment.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: false
+          description: The Jira issue key, for example PROJ-123. Use the issue being viewed when available.
+  scheduledTrigger:
+    - key: decifold-reassessment
+      function: reassessment
+      interval: fiveMinute
+  function:
+    - key: reassessment
+      handler: index.reconcile
+    - key: resolver
+      handler: index.handler
+    - key: rovo-search-decisions
+      handler: index.rovoSearchDecisions
+    - key: rovo-decision-details
+      handler: index.rovoDecisionDetails
+    - key: rovo-decision-impact
+      handler: index.rovoDecisionImpact
+    - key: rovo-my-attention
+      handler: index.rovoMyAttention
+    - key: rovo-issue-decisions
+      handler: index.rovoIssueDecisions
+resources:
+  - key: main
+    path: static
+  - key: issue
+    path: static-issue
+permissions:
+  scopes:
+    - report:personal-data
+    - storage:app
+    - read:jira-work
+    - read:jira-user
+    - write:jira-work
+    - read:page:confluence
+app:
+  compatibility:
+    jira:
+      required: true
+    confluence:
+      required: false
+  runtime:
+    name: nodejs22.x
+  storage:
+    entities:
+      - name: workspace
+        attributes:
+          revision:
+            type: integer
+          title:
+            type: string
+          work:
+            type: string
+          directory:
+            type: string
+        indexes:
+          - title
+          - work
+      - name: workspace-data
+        attributes:
+          data:
+            type: any
+          sampleWorkspace:
+            type: string
+          preferenceActor:
+            type: string
+          preferenceReportedAt:
+            type: string
+          preferenceVersion:
+            type: string
+        indexes:
+          - preferenceReportedAt
+      - name: workspace-member
+        attributes:
+          actor:
+            type: string
+          workspace:
+            type: string
+        indexes:
+          - name: by-actor
+            partition:
+              - actor
+            range:
+              - workspace

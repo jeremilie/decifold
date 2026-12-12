@@ -1,0 +1,28 @@
+{
+  "name": "decifold-forge",
+  "version": "0.4.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/ui.ts --bundle --format=esm --platform=browser --target=es2022 --outfile=static/main.js && esbuild src/issue-panel.ts --bundle --format=esm --platform=browser --target=es2022 --outfile=static-issue/issue.js",
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --import ./test/register-ts.mjs --test test/*.test.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@forge/api": "8.5.1",
+    "@forge/bridge": "7.4.0",
+    "@forge/kvs": "2.1.3",
+    "@forge/resolver": "2.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.3",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "@forge/manifest": {
+      "glob": "14.0.6"
+    },
+    "prosemirror-view": "1.42.3"
+  }
+}

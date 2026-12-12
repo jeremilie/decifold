@@ -1,0 +1,1775 @@
+{
+  "review_date": "2026-12-08",
+  "source_ref": "5bb52f9",
+  "lockfile_sha256": "16911394dfe2b47561998bde602059b82d88a7e74c354f8b147979e7d32cbc8c",
+  "scope": "Declared licences and installed notice-file presence; not proof of legal ownership or upstream provenance",
+  "packages": [
+    {
+      "path": "node_modules/@atlaskit/adf-schema",
+      "version": "56.7.3",
+      "declared_license": "Apache-2.0",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/@atlaskit/adf-schema-generator",
+      "version": "4.0.4",
+      "declared_license": "Apache-2.0",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/@atlaskit/adf-schema-generator/node_modules/@atlaskit/editor-prosemirror",
+      "version": "9.0.1",
+      "declared_license": "Apache-2.0",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "path": "node_modules/@atlaskit/atlassian-context",
+      "version": "2.0.0",
+      "declared_license": "Apache-2.0",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "path": "node_modules/@atlaskit/browser-apis",
+      "version": "1.2.0",
+      "declared_license": "Apache-2.0",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "path": "node_modules/@atlaskit/ds-lib",
+      "version": "2.7.0",
+      "declared_license": "Apache-2.0",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/@atlaskit/ds-lib/node_modules/@atlaskit/platform-feature-flags",
+      "version": "0.3.0",
+      "declared_license": "Apache-2.0",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/@atlaskit/editor-prosemirror",
+      "version": "8.0.3",
+      "declared_license": "Apache-2.0",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "path": "node_modules/@atlaskit/feature-gate-js-client",
+      "version": "8.0.2",
+      "declared_license": "Apache-2.0",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "path": "node_modules/@atlaskit/flag-client",
+      "version": "1.2.2",
+      "declared_license": "Apache-2.0",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "path": "node_modules/@atlaskit/interaction-context",
+      "version": "4.2.0",
+      "declared_license": "Apache-2.0",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "path": "node_modules/@atlaskit/platform-feature-flags",
+      "version": "2.2.2",
+      "declared_license": "Apache-2.0",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/@atlaskit/react-compiler-gating",
+      "version": "0.2.7",
+      "declared_license": "Apache-2.0",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/@atlaskit/react-ufo",
+      "version": "7.13.0",
+      "declared_license": "Apache-2.0",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "path": "node_modules/@atlaskit/react-ufo/node_modules/@atlaskit/atlassian-context",
+      "version": "1.2.0",
+      "declared_license": "Apache-2.0",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "path": "node_modules/@atlaskit/react-ufo/node_modules/@atlaskit/feature-gate-js-client",
+      "version": "6.0.2",
+      "declared_license": "Apache-2.0",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "path": "node_modules/@atlaskit/tmp-editor-statsig",
+      "version": "147.1.0",
+      "declared_license": "Apache-2.0",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "path": "node_modules/@atlaskit/tmp-editor-statsig/node_modules/@atlaskit/atlassian-context",
+      "version": "1.2.0",
+      "declared_license": "Apache-2.0",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "path": "node_modules/@atlaskit/tmp-editor-statsig/node_modules/@atlaskit/feature-gate-js-client",
+      "version": "6.0.2",
+      "declared_license": "Apache-2.0",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "path": "node_modules/@atlaskit/tokens",
+      "version": "1.61.0",
+      "declared_license": "Apache-2.0",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/@atlaskit/tokens/node_modules/@atlaskit/platform-feature-flags",
+      "version": "0.3.0",
+      "declared_license": "Apache-2.0",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/@babel/code-frame",
+      "version": "7.29.7",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/@babel/generator",
+      "version": "7.29.16",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/@babel/helper-globals",
+      "version": "7.29.7",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/@babel/helper-string-parser",
+      "version": "7.29.15",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/@babel/helper-validator-identifier",
+      "version": "7.29.7",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/@babel/parser",
+      "version": "7.29.15",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/@babel/runtime",
+      "version": "7.29.16",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/@babel/template",
+      "version": "7.29.7",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/@babel/traverse",
+      "version": "7.29.16",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/@babel/types",
+      "version": "7.29.15",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/@esbuild/aix-ppc64",
+      "version": "0.28.2",
+      "declared_license": "MIT",
+      "development_only": true,
+      "optional": true,
+      "installed_locally": false,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/@esbuild/android-arm",
+      "version": "0.28.2",
+      "declared_license": "MIT",
+      "development_only": true,
+      "optional": true,
+      "installed_locally": false,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/@esbuild/android-arm64",
+      "version": "0.28.2",
+      "declared_license": "MIT",
+      "development_only": true,
+      "optional": true,
+      "installed_locally": false,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/@esbuild/android-x64",
+      "version": "0.28.2",
+      "declared_license": "MIT",
+      "development_only": true,
+      "optional": true,
+      "installed_locally": false,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/@esbuild/darwin-arm64",
+      "version": "0.28.2",
+      "declared_license": "MIT",
+      "development_only": true,
+      "optional": true,
+      "installed_locally": true,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/@esbuild/darwin-x64",
+      "version": "0.28.2",
+      "declared_license": "MIT",
+      "development_only": true,
+      "optional": true,
+      "installed_locally": false,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/@esbuild/freebsd-arm64",
+      "version": "0.28.2",
+      "declared_license": "MIT",
+      "development_only": true,
+      "optional": true,
+      "installed_locally": false,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/@esbuild/freebsd-x64",
+      "version": "0.28.2",
+      "declared_license": "MIT",
+      "development_only": true,
+      "optional": true,
+      "installed_locally": false,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/@esbuild/linux-arm",
+      "version": "0.28.2",
+      "declared_license": "MIT",
+      "development_only": true,
+      "optional": true,
+      "installed_locally": false,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/@esbuild/linux-arm64",
+      "version": "0.28.2",
+      "declared_license": "MIT",
+      "development_only": true,
+      "optional": true,
+      "installed_locally": false,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/@esbuild/linux-ia32",
+      "version": "0.28.2",
+      "declared_license": "MIT",
+      "development_only": true,
+      "optional": true,
+      "installed_locally": false,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/@esbuild/linux-loong64",
+      "version": "0.28.2",
+      "declared_license": "MIT",
+      "development_only": true,
+      "optional": true,
+      "installed_locally": false,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/@esbuild/linux-mips64el",
+      "version": "0.28.2",
+      "declared_license": "MIT",
+      "development_only": true,
+      "optional": true,
+      "installed_locally": false,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/@esbuild/linux-ppc64",
+      "version": "0.28.2",
+      "declared_license": "MIT",
+      "development_only": true,
+      "optional": true,
+      "installed_locally": false,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/@esbuild/linux-riscv64",
+      "version": "0.28.2",
+      "declared_license": "MIT",
+      "development_only": true,
+      "optional": true,
+      "installed_locally": false,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/@esbuild/linux-s390x",
+      "version": "0.28.2",
+      "declared_license": "MIT",
+      "development_only": true,
+      "optional": true,
+      "installed_locally": false,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/@esbuild/linux-x64",
+      "version": "0.28.2",
+      "declared_license": "MIT",
+      "development_only": true,
+      "optional": true,
+      "installed_locally": false,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/@esbuild/netbsd-arm64",
+      "version": "0.28.2",
+      "declared_license": "MIT",
+      "development_only": true,
+      "optional": true,
+      "installed_locally": false,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/@esbuild/netbsd-x64",
+      "version": "0.28.2",
+      "declared_license": "MIT",
+      "development_only": true,
+      "optional": true,
+      "installed_locally": false,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/@esbuild/openbsd-arm64",
+      "version": "0.28.2",
+      "declared_license": "MIT",
+      "development_only": true,
+      "optional": true,
+      "installed_locally": false,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/@esbuild/openbsd-x64",
+      "version": "0.28.2",
+      "declared_license": "MIT",
+      "development_only": true,
+      "optional": true,
+      "installed_locally": false,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/@esbuild/openharmony-arm64",
+      "version": "0.28.2",
+      "declared_license": "MIT",
+      "development_only": true,
+      "optional": true,
+      "installed_locally": false,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/@esbuild/sunos-x64",
+      "version": "0.28.2",
+      "declared_license": "MIT",
+      "development_only": true,
+      "optional": true,
+      "installed_locally": false,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/@esbuild/win32-arm64",
+      "version": "0.28.2",
+      "declared_license": "MIT",
+      "development_only": true,
+      "optional": true,
+      "installed_locally": false,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/@esbuild/win32-ia32",
+      "version": "0.28.2",
+      "declared_license": "MIT",
+      "development_only": true,
+      "optional": true,
+      "installed_locally": false,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/@esbuild/win32-x64",
+      "version": "0.28.2",
+      "declared_license": "MIT",
+      "development_only": true,
+      "optional": true,
+      "installed_locally": false,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/@forge/api",
+      "version": "8.5.1",
+      "declared_license": "SEE LICENSE IN LICENSE.txt",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.txt"
+      ]
+    },
+    {
+      "path": "node_modules/@forge/auth",
+      "version": "1.0.0",
+      "declared_license": "SEE LICENSE IN LICENSE.txt",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.txt"
+      ]
+    },
+    {
+      "path": "node_modules/@forge/bridge",
+      "version": "7.4.0",
+      "declared_license": "SEE LICENSE IN LICENSE.txt",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.txt"
+      ]
+    },
+    {
+      "path": "node_modules/@forge/egress",
+      "version": "3.0.1",
+      "declared_license": "SEE LICENSE IN LICENSE.txt",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.txt"
+      ]
+    },
+    {
+      "path": "node_modules/@forge/i18n",
+      "version": "1.0.2",
+      "declared_license": "SEE LICENSE IN LICENSE.txt",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.txt"
+      ]
+    },
+    {
+      "path": "node_modules/@forge/kvs",
+      "version": "2.1.3",
+      "declared_license": "SEE LICENSE IN LICENSE.txt",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.txt"
+      ]
+    },
+    {
+      "path": "node_modules/@forge/manifest",
+      "version": "13.9.1",
+      "declared_license": "SEE LICENSE IN LICENSE.txt",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.txt"
+      ]
+    },
+    {
+      "path": "node_modules/@forge/resolver",
+      "version": "2.0.2",
+      "declared_license": "SEE LICENSE IN LICENSE.txt",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.txt"
+      ]
+    },
+    {
+      "path": "node_modules/@forge/util",
+      "version": "4.1.0",
+      "declared_license": "SEE LICENSE IN LICENSE.txt",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.txt"
+      ]
+    },
+    {
+      "path": "node_modules/@isaacs/nonrecursive-glob-match",
+      "version": "1.1.0",
+      "declared_license": "BlueOak-1.0.0",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "path": "node_modules/@jridgewell/gen-mapping",
+      "version": "0.3.13",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/@jridgewell/resolve-uri",
+      "version": "3.1.3",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/@jridgewell/sourcemap-codec",
+      "version": "1.6.0",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/@jridgewell/trace-mapping",
+      "version": "0.3.31",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/@opentelemetry/api",
+      "version": "1.10.0",
+      "declared_license": "Apache-2.0",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/@sentry-internal/tracing",
+      "version": "7.106.0",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/@sentry/core",
+      "version": "7.106.0",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/@sentry/node",
+      "version": "7.106.0",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/@sentry/types",
+      "version": "7.106.0",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/@sentry/utils",
+      "version": "7.106.0",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/@statsig/client-core",
+      "version": "3.30.2",
+      "declared_license": "ISC",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/@statsig/js-client",
+      "version": "3.30.2",
+      "declared_license": "ISC",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/@types/history",
+      "version": "4.7.11",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/@types/iframe-resizer",
+      "version": "3.5.13",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/@types/linkify-it",
+      "version": "5.0.0",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/@types/markdown-it",
+      "version": "14.2.0",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/@types/mdurl",
+      "version": "2.0.0",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/@types/node",
+      "version": "22.15.3",
+      "declared_license": "MIT",
+      "development_only": true,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/ajv",
+      "version": "8.20.0",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/ajv-formats",
+      "version": "2.1.1",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/argparse",
+      "version": "2.0.1",
+      "declared_license": "Python-2.0",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/balanced-match",
+      "version": "4.0.4",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "path": "node_modules/bind-event-listener",
+      "version": "3.0.0",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/boolbase",
+      "version": "1.0.0",
+      "declared_license": "ISC",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/bowser-ultralight",
+      "version": "1.0.6",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/brace-expansion",
+      "version": "5.1.2",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/cheerio",
+      "version": "1.2.0",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/cheerio-select",
+      "version": "2.1.0",
+      "declared_license": "BSD-2-Clause",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/css-color-names",
+      "version": "0.0.4",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/css-select",
+      "version": "5.2.2",
+      "declared_license": "BSD-2-Clause",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/css-what",
+      "version": "6.2.2",
+      "declared_license": "BSD-2-Clause",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/debug",
+      "version": "4.4.3",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/dom-serializer",
+      "version": "2.0.0",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/domelementtype",
+      "version": "2.3.0",
+      "declared_license": "BSD-2-Clause",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/domhandler",
+      "version": "5.0.3",
+      "declared_license": "BSD-2-Clause",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/domutils",
+      "version": "3.2.2",
+      "declared_license": "BSD-2-Clause",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/encoding-sniffer",
+      "version": "0.2.1",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/entities",
+      "version": "4.5.0",
+      "declared_license": "BSD-2-Clause",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/esbuild",
+      "version": "0.28.2",
+      "declared_license": "MIT",
+      "development_only": true,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "path": "node_modules/eventemitter3",
+      "version": "4.0.7",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/fast-deep-equal",
+      "version": "3.1.3",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/fast-uri",
+      "version": "3.1.9",
+      "declared_license": "BSD-3-Clause",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/glob",
+      "version": "14.0.6",
+      "declared_license": "BlueOak-1.0.0",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "path": "node_modules/hash-wasm",
+      "version": "4.13.0",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/headers-utils",
+      "version": "3.0.2",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/htmlparser2",
+      "version": "10.1.0",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/htmlparser2/node_modules/entities",
+      "version": "7.0.1",
+      "declared_license": "BSD-2-Clause",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/iconv-lite",
+      "version": "0.6.3",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/iframe-resizer",
+      "version": "4.4.5",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": []
+    },
+    {
+      "path": "node_modules/js-tokens",
+      "version": "4.0.0",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/jsesc",
+      "version": "3.1.0",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE-MIT.txt"
+      ]
+    },
+    {
+      "path": "node_modules/json-schema-traverse",
+      "version": "1.0.0",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/linkify-it",
+      "version": "5.0.2",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/lodash",
+      "version": "4.18.1",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/loose-envify",
+      "version": "1.4.0",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/lru-cache",
+      "version": "11.5.4",
+      "declared_license": "BlueOak-1.0.0",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "path": "node_modules/markdown-it",
+      "version": "14.3.3",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/mdurl",
+      "version": "2.1.0",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/memoize-one",
+      "version": "6.0.0",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/mime-db",
+      "version": "1.52.0",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/mime-types",
+      "version": "2.1.35",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/minimatch",
+      "version": "11.0.10",
+      "declared_license": "BlueOak-1.0.0",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "path": "node_modules/minipass",
+      "version": "7.1.3",
+      "declared_license": "BlueOak-1.0.0",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "path": "node_modules/ms",
+      "version": "2.1.3",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "license.md"
+      ]
+    },
+    {
+      "path": "node_modules/nth-check",
+      "version": "2.1.1",
+      "declared_license": "BSD-2-Clause",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/orderedmap",
+      "version": "2.1.1",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/parse5",
+      "version": "7.3.0",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/parse5-htmlparser2-tree-adapter",
+      "version": "7.1.0",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/parse5-parser-stream",
+      "version": "7.1.2",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/parse5/node_modules/entities",
+      "version": "6.0.1",
+      "declared_license": "BSD-2-Clause",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/path-scurry",
+      "version": "3.0.3",
+      "declared_license": "BlueOak-1.0.0",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "path": "node_modules/picocolors",
+      "version": "1.1.1",
+      "declared_license": "ISC",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/prosemirror-commands",
+      "version": "1.7.1",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/prosemirror-dropcursor",
+      "version": "1.8.2",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/prosemirror-history",
+      "version": "1.5.0",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/prosemirror-keymap",
+      "version": "1.2.3",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/prosemirror-markdown",
+      "version": "1.13.2",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/prosemirror-model",
+      "version": "1.25.4",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/prosemirror-state",
+      "version": "1.4.4",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/prosemirror-transform",
+      "version": "1.10.5",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/prosemirror-utils",
+      "version": "1.2.2",
+      "declared_license": "Apache-2.0",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/prosemirror-view",
+      "version": "1.42.3",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/prosemirror-view/node_modules/prosemirror-model",
+      "version": "1.25.13",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/punycode.js",
+      "version": "2.3.1",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE-MIT.txt"
+      ]
+    },
+    {
+      "path": "node_modules/react",
+      "version": "18.3.1",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/react-uid",
+      "version": "2.4.0",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/require-from-string",
+      "version": "2.0.2",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "license"
+      ]
+    },
+    {
+      "path": "node_modules/rope-sequence",
+      "version": "1.3.4",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/safer-buffer",
+      "version": "2.1.2",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/scheduler",
+      "version": "0.23.2",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/tslib",
+      "version": "2.9.1",
+      "declared_license": "0BSD",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.txt"
+      ]
+    },
+    {
+      "path": "node_modules/typescript",
+      "version": "5.9.3",
+      "declared_license": "Apache-2.0",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.txt"
+      ]
+    },
+    {
+      "path": "node_modules/uc.micro",
+      "version": "2.1.0",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.txt"
+      ]
+    },
+    {
+      "path": "node_modules/undici",
+      "version": "7.30.2",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/undici-types",
+      "version": "6.21.0",
+      "declared_license": "MIT",
+      "development_only": true,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/uuid",
+      "version": "11.1.1",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "path": "node_modules/w3c-keyname",
+      "version": "2.2.8",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    },
+    {
+      "path": "node_modules/whatwg-encoding",
+      "version": "3.1.1",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.txt"
+      ]
+    },
+    {
+      "path": "node_modules/whatwg-mimetype",
+      "version": "4.0.0",
+      "declared_license": "MIT",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE.txt"
+      ]
+    },
+    {
+      "path": "node_modules/yaml",
+      "version": "2.9.1",
+      "declared_license": "ISC",
+      "development_only": false,
+      "optional": false,
+      "installed_locally": true,
+      "notice_files": [
+        "LICENSE"
+      ]
+    }
+  ]
+}

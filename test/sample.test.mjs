@@ -90,7 +90,7 @@ test('the Finance Portal is restricted and the creator can see it as administrat
   assert.equal(portalAccess(s,'sample-sam',finance.id),false);
 });
 
-test('the resolver opens one personal sample per account, keeps it personal and names fictional people without Jira', async () => {
+test('the resolver refuses new samples and preserves existing personal workspace access', async () => {
   let stored=null,revision=0,builds=0,verified=[],looked=[];
   const markers=new Map();
   globalThis.decifoldP0={
@@ -108,14 +108,11 @@ test('the resolver opens one personal sample per account, keeps it personal and 
   try {
     const handle=await syntheticResolver();
     const call=(accountId,op,input={})=>handle({context:{accountId},payload:{op,...input}});
-    const first=await call(judge,'createSampleWorkspace',{demo:true,actor:'someone-else'});
-    assert.equal(first.ok,true);
-    assert.equal(first.value.created,true);
-    assert.equal(stored.members[judge],'admin','The caller from Forge context owns the sample, not a payload field');
-    assert.equal(Object.hasOwn(stored.members,'someone-else'),false);
-    const again=await call(judge,'createSampleWorkspace');
-    assert.deepEqual(again.value,{id:first.value.id,created:false});
-    assert.equal(builds,1);
+    const refused=await call(judge,'createSampleWorkspace');
+    assert.equal(refused.ok,false);
+    assert.match(refused.message,/no longer available/);
+    assert.equal(builds,0,'No sample is created for new users');
+    stored=buildSample(judge);
     const inWorkspace=(op,input)=>call(judge,op,{workspace:stored.id,...input});
     const names=await inWorkspace('memberProfiles',{accounts:['sample-maya',judge]});
     assert.equal(names.value['sample-maya'],'Maya Chen (sample)');

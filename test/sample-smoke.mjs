@@ -1,3 +1,4 @@
+import {buildSample} from '../src/sample.ts';
 // End-to-end browser check of the optional sample workspace for a single, non-administrator account.
 // The real UI talks to the real resolver and domain; only storage and Jira are in-memory fakes.
 import assert from 'node:assert/strict';
@@ -59,12 +60,13 @@ try {
   });
   await page.goto('https://decifold.test/');
   await page.getByRole('heading',{name:'Workspaces',exact:true}).waitFor();
-  // A first-time person without Jira administration still gets a way in.
-  const offer=page.locator('.sample-offer');
-  await offer.getByRole('heading',{name:'Explore a sample organization'}).waitFor();
-  assert.equal(await page.locator('.shell > section').first().evaluate(node=>node.classList.contains('sample-offer')),true,'The sample is offered first when there are no workspaces');
-  assert.equal(await page.getByRole('heading',{name:'Create a workspace'}).count(),0,'Workspace creation still needs Jira administration');
-  await offer.getByRole('button',{name:'Open sample workspace'}).click();
+  assert.equal(await page.getByRole('button',{name:'Open sample workspace'}).count(),0);
+  assert.equal(await page.getByRole('heading',{name:'Explore a sample organization'}).count(),0);
+  assert.equal(stored,null,'New users have no seeded workspace');
+  assert.equal(await page.getByRole('button',{name:/Northwind Outdoor/}).count(),0);
+  stored=buildSample(judge);
+  await page.reload();
+  await page.getByRole('button',{name:stored.title,exact:true}).click();
   assert.equal(await page.getByRole('region',{name:'Sample workspace'}).count(),0,'No persistent sample banner');
   const openSampleTools=async()=>{
     await page.getByRole('button',{name:'Administration',exact:true}).click();
@@ -73,6 +75,7 @@ try {
   await openSampleTools();
   const banner=page.getByRole('region',{name:'Sample workspace'});
   await banner.waitFor();
+  await banner.getByRole('button',{name:/Guided tour/}).click();
   await banner.getByText('everyone marked “(sample)” are fictional',{exact:false}).waitFor();
   assert.equal(await banner.locator('.sample-steps li').count(),6);
   if(process.env.DECIFOLD_CAPTURE_DIR)await page.screenshot({path:process.env.DECIFOLD_CAPTURE_DIR+'/sample-guide.png'});

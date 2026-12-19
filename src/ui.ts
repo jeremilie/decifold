@@ -316,17 +316,8 @@ function workspacePage() {
   const select=box('Choose a workspace',...workspaces.map(w=>row(button(w.title,()=>run(()=>go(w.id))))));
   if(workspaceCursor)select.append(button('More workspaces',()=>run(()=>loadWorkspaces(true))));
   if(!workspaces.length)select.append(sub('Workspaces appear here after you are added as a member.'));
-  // ADR-0007: an optional fictional sandbox so one person can explore every part of decifold.
-  const sample=box('Explore a sample organization',
-    sub('See decifold with fictional data: decisions with version history, a proposal waiting for your independent review, nested Portals, dependencies, Decision Checks and actions you can connect to Jira.'),
-    sub('Everyone marked “(sample)” is fictional. You are the only real member, and you can delete the sample at any time.'),
-    button('Open sample workspace',()=>run(async()=>{
-      const opened=await call<{id:string;created:boolean}>('createSampleWorkspace');
-      sampleGuide=true;await go(opened.id);
-    }),'primary'));
-  sample.classList.add('sample-offer');
   const create=canCreate?[form('Create a workspace',[field('title','Workspace name',{value:'Organization'})],data=>run(async()=>go(await call<string>('createWorkspace',data))),'Create workspace')]:[];
-  return workspaces.length?[select,...create,sample]:[sample,select,...create];
+  return [select,...create];
 }
 let sampleGuide=false;
 let sampleDeleteArmed=false;

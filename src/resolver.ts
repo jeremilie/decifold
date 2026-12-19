@@ -16,7 +16,7 @@ import { account, assertProposalIntent, authorize, authorizeInitiative, createWo
 import * as store from './store';
 import * as jira from './jira';
 import { issueSummary } from './assistant';
-import { buildSample, isSamplePerson } from './sample';
+import { isSamplePerson } from './sample';
 const personalSample='Sample workspaces are personal sandboxes with fictional people. Create a workspace to invite colleagues.';
 
 const resolver=new Resolver();
@@ -82,8 +82,8 @@ async function run(op:string,input:Record<string,unknown>,c:Context):Promise<unk
     await store.create(s);
     return s.id;
   }
-  // Optional fictional sample (ADR-0007): a personal sandbox any signed-in person may open, one per account.
-  if(op==='createSampleWorkspace')return store.createSample(c.actor,()=>buildSample(c.actor,c.now));
+  // Retired onboarding operation. Existing personal workspaces remain available through normal membership.
+  if(op==='createSampleWorkspace')throw new DomainError('New sample workspaces are no longer available. Ask a Jira administrator to create a workspace.');
   // Personal preferences belong to the caller only; reading needs no workspace.
   if(op==='preferences')return normalizePreferences(await store.loadPreferences(c.actor));
   if(op==='resetPreferences') {

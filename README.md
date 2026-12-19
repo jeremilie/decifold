@@ -13,7 +13,11 @@ Decifold is an Atlassian Forge application for versioned organizational decision
 - Distinguish dependency relationships from informational links and inspect authorized downstream impact.
 - Connect actions to Jira work items; inspect the implementing decisions in Jira's Decision context panel.
 - Ask the read-only Decifold Rovo agent to find decisions, explain rationale, inspect impact and connect Jira tasks to decision context.
-- Explore a personal Northwind Outdoor workspace with clearly fictional people and business content. New organizational workspaces start empty.
+- Start with an empty installation and create workspaces for your real team.
+
+## Learn Decifold
+
+Follow [the complete tutorial](TUTORIAL.md) for workspace setup, independent review, publication, Jira and Rovo. New installations have no Northwind sample or sample creation offer.
 
 ## Try the installed application
 
@@ -54,7 +58,7 @@ Required runtime: Forge Node.js 22. The manifest declares Jira application/issue
 
 ## Snapshot and verification scope
 
-Package version: **0.4.1**. Runtime source reference: **92f946f**. This clean source snapshot was taken from canonical revision **92f946f**. [SOURCE-SNAPSHOT.json](SOURCE-SNAPSHOT.json) records file hashes and publication scope. The public repository starts with a clean history; private development history, internal agent knowledge, configurations, exports, recordings and raw hosted evidence are excluded.
+Package version: **0.4.1**. Runtime source reference: **24c8ea1**. This clean source snapshot was taken from canonical revision **24c8ea1**. [SOURCE-SNAPSHOT.json](SOURCE-SNAPSHOT.json) records file hashes and publication scope. The public repository starts with a clean history; private development history, internal agent knowledge, configurations, exports, recordings and raw hosted evidence are excluded.
 
 This revision passed 125 regression tests, TypeScript checking, the build and three synthetic browser suites. Earlier isolated security execution and bounded hosted acceptance retain their original source and scope. These checks do not cover every tenant configuration. Fresh public-link installation and empty-workspace startup were verified on an authorized Jira-only sandbox. The personal sample's fictional-author walkthrough is not proof of review by two independent humans.
 

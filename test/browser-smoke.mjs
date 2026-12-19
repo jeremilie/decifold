@@ -141,6 +141,7 @@ try {
   await page.getByRole('heading',{name:'Decision map',exact:true}).waitFor();
   assert.ok(await page.evaluate(({workspace})=>localStorage.getItem(`decifold:views:${workspace}:Kevin`)?.includes('Existing saved view'),{workspace:s.id}),'Existing saved graph views migrate without losing data');
   assert.equal(await page.title(),'decifold');
+  assert.equal(await page.getByRole('button',{name:'Open sample workspace'}).count(),0);
   assert.equal((await page.locator('.brand').textContent()).trim(),'decifold');
   assert.equal(await page.locator('.brand img').evaluate(img=>img.complete&&img.naturalWidth>0),true);
   const nav=page.getByRole('navigation',{name:'Workspace navigation'});

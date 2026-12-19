@@ -17,7 +17,7 @@ Decifold is an Atlassian Forge application for versioned organizational decision
 
 ## Learn Decifold
 
-Follow [the complete tutorial](TUTORIAL.md) for workspace setup, independent review, publication, Jira and Rovo. New installations start empty. Optionally download [northwind-outdoor.json](examples/northwind-outdoor.json) and import it through Import workspace JSON. This versioned template recreates fictional Northwind records. Full workspace-export imports are not supported.
+Follow [the complete tutorial](TUTORIAL.md) for workspace setup, independent review, publication, Jira and Rovo. New installations have no Northwind sample or sample creation offer.
 
 ## Try the installed application
 
@@ -58,9 +58,9 @@ Required runtime: Forge Node.js 22. The manifest declares Jira application/issue
 
 ## Snapshot and verification scope
 
-Package version: **0.4.1**. Runtime source reference: **aaf8eea**. This clean source snapshot was taken from canonical revision **aaf8eea**. [SOURCE-SNAPSHOT.json](SOURCE-SNAPSHOT.json) records file hashes and publication scope. The public repository starts with a clean history; private development history, internal agent knowledge, configurations, exports, recordings and raw hosted evidence are excluded.
+Package version: **0.4.1**. Runtime source reference: **24c8ea1**. This clean source snapshot was taken from canonical revision **24c8ea1**. [SOURCE-SNAPSHOT.json](SOURCE-SNAPSHOT.json) records file hashes and publication scope. The public repository starts with a clean history; private development history, internal agent knowledge, configurations, exports, recordings and raw hosted evidence are excluded.
 
-This revision passed 127 regression tests, TypeScript checking, the build and three synthetic browser suites. Earlier isolated security execution and bounded hosted acceptance retain their original source and scope. These checks do not cover every tenant configuration. Fresh public-link installation and empty-workspace startup were verified on an authorized Jira-only sandbox. The personal sample's fictional-author walkthrough is not proof of review by two independent humans.
+This revision passed 125 regression tests, TypeScript checking, the build and three synthetic browser suites. Earlier isolated security execution and bounded hosted acceptance retain their original source and scope. These checks do not cover every tenant configuration. Fresh public-link installation and empty-workspace startup were verified on an authorized Jira-only sandbox. The personal sample's fictional-author walkthrough is not proof of review by two independent humans.
 
 ## Rights and third-party notices
 

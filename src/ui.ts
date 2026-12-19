@@ -317,17 +317,7 @@ function workspacePage() {
   if(workspaceCursor)select.append(button('More workspaces',()=>run(()=>loadWorkspaces(true))));
   if(!workspaces.length)select.append(sub('Workspaces appear here after you are added as a member.'));
   const create=canCreate?[form('Create a workspace',[field('title','Workspace name',{value:'Organization'})],data=>run(async()=>go(await call<string>('createWorkspace',data))),'Create workspace')]:[];
-  const upload=elem('input');upload.type='file';upload.accept='.json,application/json';
-  upload.setAttribute('aria-label','Workspace JSON file');
-  const feedback=elem('p',{className:'muted',text:'Import the optional Northwind tutorial JSON. Existing workspaces are preserved. Workspace backup imports are not supported.'});
-  const submit=button('Import workspace',()=>run(async()=>{
-    const file=upload.files?.[0];
-    if(!file)throw new Error('Choose a JSON file first.');
-    if(file.size>4096)throw new Error('Choose a tutorial JSON file under 4 KB.');
-    const result=await call<{id:string;created:boolean}>('importWorkspace',{json:await file.text()});
-    sampleGuide=true;await go(result.id);
-  }));
-  return [select,...create,box('Import workspace JSON',feedback,upload,submit)];
+  return [select,...create];
 }
 let sampleGuide=false;
 let sampleDeleteArmed=false;

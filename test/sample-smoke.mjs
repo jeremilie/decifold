@@ -1,3 +1,4 @@
+import {buildSample} from '../src/sample.ts';
 // End-to-end browser check of the optional sample workspace for a single, non-administrator account.
 // The real UI talks to the real resolver and domain; only storage and Jira are in-memory fakes.
 import assert from 'node:assert/strict';
@@ -63,12 +64,9 @@ try {
   assert.equal(await page.getByRole('heading',{name:'Explore a sample organization'}).count(),0);
   assert.equal(stored,null,'New users have no seeded workspace');
   assert.equal(await page.getByRole('button',{name:/Northwind Outdoor/}).count(),0);
-  await page.getByLabel('Workspace JSON file').setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{}')});
-  await page.getByRole('button',{name:'Import workspace',exact:true}).click();
-  await page.getByRole('alert').waitFor();
-  assert.equal(stored,null,'Rejected upload creates no workspace');
-  await page.getByLabel('Workspace JSON file').setInputFiles({name:'northwind.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({format:'decifold-tutorial',version:1,template:'northwind-v1'}))});
-  await page.getByRole('button',{name:'Import workspace',exact:true}).click();
+  stored=buildSample(judge);
+  await page.reload();
+  await page.getByRole('button',{name:stored.title,exact:true}).click();
   assert.equal(await page.getByRole('region',{name:'Sample workspace'}).count(),0,'No persistent sample banner');
   const openSampleTools=async()=>{
     await page.getByRole('button',{name:'Administration',exact:true}).click();
@@ -77,7 +75,7 @@ try {
   await openSampleTools();
   const banner=page.getByRole('region',{name:'Sample workspace'});
   await banner.waitFor();
-
+  await banner.getByRole('button',{name:/Guided tour/}).click();
   await banner.getByText('everyone marked “(sample)” are fictional',{exact:false}).waitFor();
   assert.equal(await banner.locator('.sample-steps li').count(),6);
   if(process.env.DECIFOLD_CAPTURE_DIR)await page.screenshot({path:process.env.DECIFOLD_CAPTURE_DIR+'/sample-guide.png'});

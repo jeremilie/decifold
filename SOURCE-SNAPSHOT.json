@@ -1,7 +1,7 @@
 {
   "package_version": "0.4.1",
-  "canonical_revision": "aaf8eea",
-  "runtime_source_revision": "aaf8eea",
+  "canonical_revision": "24c8ea1",
+  "runtime_source_revision": "24c8ea1",
   "scope": "Tracked runtime source, assets, manifest, package lock and synthetic tests; public-facing documentation. No private history, knowledge, credentials, registration ID, exports, recordings or raw evidence.",
   "documentation_adjustments": [
     "README.md",
@@ -12,9 +12,8 @@
   "files_sha256": {
     ".gitignore": "5d230f4592c3dbe028b68dc98afe4bd3c01065e3f94d3e9651100398e7b61bc3",
     "DEPENDENCY-LICENSES.json": "d86e1b45e4be6df22b84e3fa50ccc91c4fd884fc8094c8e4c042c525dd214fb6",
-    "README.md": "b99cea6d5c703567156dbcf11c99aade131a8f239d05d4ca86f1e5100410167e",
+    "README.md": "53cddf5ea222820e3ffcb902c6c6d228e53519976d492c98a6959e0e8ea40350",
     "THIRD-PARTY-NOTICES.md": "d7af441e2b7f1e00348215a8a986665e926631d6c44a62036acecd21772328f7",
-    "TUTORIAL.md": "e48f1034ab6f87967bbb65dbf30fb1d40f4808916398202406d4f3d1ad796305",
     "manifest.yml": "ac3a0d34888fbf548a21f17fbf8df05d415c0566ad36e27e4130a33c38d79939",
     "package-lock.json": "16911394dfe2b47561998bde602059b82d88a7e74c354f8b147979e7d32cbc8c",
     "package.json": "55a618599987ee3df0a0acd25bc461ff79c5dfdfd3b9894dfee934de865b3369",
@@ -45,11 +44,11 @@
     "src/privacy.ts": "49a98965a5c82c38f0a426431bbf9c8b1d193208cae6cec807a6fbac46a8e6a1",
     "src/record-sort.ts": "8366962c7c6fd4b0430b9bf4f7bf6216df2bb6820048d4bc694d969c71d48612",
     "src/relationships.ts": "eb599e6252bedac5c1647528364d7386edebf496ea829ead8fc5df62e0ef95a2",
-    "src/resolver.ts": "9433085576e73bfe420e41ce70c5565c922b911768b44cb221358689ed270343",
+    "src/resolver.ts": "60c812776a6935d6c0ea4080c24c62094465a255bf85278d539d3aab903a8d2a",
     "src/sample.ts": "dcec07bc60e8664ff5b21b6f5522991d34fadd7710f366a3a3860d1ad84321cb",
     "src/setup.ts": "ec2851bb69af488e36c36451575fbd3a5154427f5906ceeb8531cc186da97fef",
     "src/store.ts": "add803ecdfb5fde8de9b8cd0c7ff6ad1315e5dce43af98ae6b27ff3efb19432b",
-    "src/ui.ts": "96b23e87e1485f66f758ec6b8059861951515521f7a12c0e4ef5f094b39764c8",
+    "src/ui.ts": "182232aefaadf0a5e92796259f031f7a1aff6b3eb33131ba7340a6ac12abdea0",
     "static-issue/index.html": "7308fc9a8d7cacf52d666a2071f044c3904fb41716bdda06837f57a50e53acd6",
     "static-issue/issue.css": "9d73464ac8825e564c64721de8a800633204e947a144d93df37eed910c120696",
     "static/brand/decifold-icon.png": "10eae7debf20802adf02fc5ebe0dcfcc112e3bb52ee2a1f6a62fa9ade8cd17cd",
@@ -94,12 +93,10 @@
     "test/privacy.test.mjs": "7652dea5ac84afa6f00e4573c14b30f2aadb0bd89aba41ecb91fa1f7c165884e",
     "test/record-sort.test.mjs": "fc13491e8009160724b2dbeea259db96e676942c5b8a5826fd4d5e3b8a2ed313",
     "test/register-ts.mjs": "11e2830831264d859a417d2a039c1a8db99b265f4eadcbc4a9a30349d3deda93",
-    "test/sample-smoke.mjs": "8af5fa9bbfd5f3d1212f9c9837e6f7650f5f9b5a3fbd6b3adb33f8f0b338cd30",
+    "test/sample-smoke.mjs": "53a66014a1eb6b6e4ee46531b3b2ffd5edb6b814f1b24ec2519b249bd2e748c4",
     "test/sample.test.mjs": "9fc7e566b8f1dcfeddbb2f95512e2ee26a6ad9d8d75a316f149442b1af666280",
     "test/setup.test.mjs": "9a5451f7da3e39663875b9bfc0d4107cf7365dbc604bba0ec4f39b32da614b7a",
     "tsconfig.json": "d7cd3bf979f20d815f5dccb7bba022c04131a2a6d571704ee0c75270ca173dc7",
-    "src/workspace-import.ts": "cacecd2a8f222826f765ebc055c5b2fd7e88b0df5c33ad1c6dc12cb54366b657",
-    "test/workspace-import.test.mjs": "36354fabedbbb4e9c164e4cca65369a2505693638961fefbb387954ac3630e27",
-    "examples/northwind-outdoor.json": "b929f9bf5b63ca036067eac580df719749e348657edeebfd11ac05cc331740e7"
+    "TUTORIAL.md": "2eb670c583dc15ab20e4aadfc513e6f6726816296627c37188db6f7d54749203"
   }
 }

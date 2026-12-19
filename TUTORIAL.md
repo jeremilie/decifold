@@ -6,19 +6,7 @@ Decifold keeps decisions, their rationale, proposed changes, independent reviews
 
 A Jira site administrator installs Decifold using the installation link supplied by the operator. Follow the [setup and access instructions](https://jeremilie.github.io/decifold-docs/setup.html), including the evaluation terms procedure. Open Decifold from Jira's Apps navigation. Rovo is optional and requires availability on your site. Confluence is optional.
 
-The workspace chooser lists only workspaces you can access. It stays open until you select one. A fresh installation has no Northwind Outdoor workspace. You can optionally import the tutorial template below. If the list is empty, ask the workspace administrator to add you, or create a workspace if Jira grants you administration permission.
-
-## Optional Northwind walkthrough
-
-Download [northwind-outdoor.json](examples/northwind-outdoor.json) using GitHub's Download raw file control. In the workspace chooser, find Import workspace JSON, choose the downloaded file, then select Import workspace.
-
-The small JSON file identifies a built-in, versioned tutorial template. The app generates a complete fictional Northwind Outdoor workspace with Portals, decisions, published versions, a proposal for your independent review, actions, dependencies and Decision Checks. It creates fresh record IDs and uses your authenticated identity as the only real member. It does not copy the operator's saved workspace, accounts or Jira links.
-
-Import is optional and requires a deliberate file selection. Installing the app alone creates no sample. Reimporting reopens your existing personal Northwind tutorial workspace, preserving your work. If you already have the original Northwind sample, import reopens it as well.
-
-After import, open Administration → Records and use the guided tour. Open the assigned launch proposal, inspect its changes and impact, independently approve it, then apply the approved change. Inspect version history and the affected action's reassessment. Proposals you author yourself still require an independent reviewer. Fictional people never act on your behalf. To remove the tutorial later, use its guarded Delete sample controls, which queue permanent erasure.
-
-Only the Northwind tutorial JSON format is supported. A full workspace export is not an importable backup. The importer rejects unknown templates, versions, extra fields and malformed files. For your own team, follow the normal workspace steps below with real colleagues.
+The workspace chooser lists only workspaces you can access. It stays open until you select one. A fresh installation has no Northwind Outdoor workspace and no sample creation offer. If the list is empty, ask the workspace administrator to add you, or create a workspace if Jira grants you administration permission.
 
 ## 2. Create a workspace and add colleagues
 

@@ -1,4 +1,3 @@
-import {importTutorial} from './workspace-import';
 import {privacyStatus,reportWorkspacePrivacy} from './privacy';
 import {cleanPresentation,retireVerificationRecords} from './setup';
 import {portalDependencyEdges,portalCommand,portalData,portalAccess,portalProjection,assertPortalRequest,assertImpactAccess,canReviewPortalProposal,recordAccess,recordHome,applyViewingCapabilities} from './portals';
@@ -82,10 +81,6 @@ async function run(op:string,input:Record<string,unknown>,c:Context):Promise<unk
     const s=createWorkspace(input.title,c);
     await store.create(s);
     return s.id;
-  }
-  if(op==='importWorkspace') {
-    const workspace=importTutorial(input.json,c.actor,c.now);
-    return store.createSample(c.actor,()=>workspace);
   }
   // Retired onboarding operation. Existing personal workspaces remain available through normal membership.
   if(op==='createSampleWorkspace')throw new DomainError('New sample workspaces are no longer available. Ask a Jira administrator to create a workspace.');

@@ -19,6 +19,7 @@ const {s,act,review,graph,ids}=seedLaunch();
 // A size saved by the previous five-step release must render at the equivalent 1-10 step.
 s.collaboration.portals={nodes:{},homes:{},references:{},shares:{},sizes:{[ids.decisions.budget]:5}};
 const initiative=Object.keys(s.initiatives)[0];
+let jiraReads=0;
 let overviewDenied=false;
 let sourceDenied=false;
 const sizeWrites=[];
@@ -77,6 +78,12 @@ try {
       return overviewDenied?{ok:false,message:'Permission denied.'}:{ok:true,value:{
         ...s,actor,portalDependencies:portalDependencyEdges(s,actor),graph:graph(),obligations:visibleObligations(s),collaboration:publicCollaboration(portalProjection(s,actor),actor),
       }};
+      case 'jiraStatuses': {
+        jiraReads++;
+        return {ok:true,value:{temporary:false,rows:Object.fromEntries(data.actions.map(id=>[id,{
+          available:true,key:'TEST-1',state:'IN_PROGRESS',checkedAt:new Date().toISOString()
+        }]))}};
+      }
       case 'userSearch': {
         const person={accountId:'directory-fixture',displayName:'Directory fixture person',member:null};
         return {ok:true,value:data.mode==='name'?[person,{...person,accountId:'directory-duplicate'}]:[person]};
@@ -121,7 +128,16 @@ try {
     return route.fulfill({status:404});
   });
   await page.addInitScript(({workspace})=>localStorage.setItem(`commitflow:views:${workspace}:Kevin`,JSON.stringify([{name:'Existing saved view',initiative:'',department:'',mode:'Overview',type:'',relationship:'',status:'',expanded:false}])),{workspace:s.id});
+  const chooseWorkspace=async()=>{
+    await page.waitForFunction(()=>!document.querySelector('#app[aria-busy]'));
+    const choice=page.getByRole('button',{name:s.title,exact:true});
+    if(await choice.count())await choice.click();
+  };
   await page.goto('https://decifold.test/');
+  await page.getByRole('heading',{name:'Workspaces',exact:true}).waitFor();
+  await page.waitForTimeout(5200);
+  await page.getByRole('heading',{name:'Workspaces',exact:true}).waitFor();
+  await chooseWorkspace();
   await page.getByRole('heading',{name:'Decision map',exact:true}).waitFor();
   assert.ok(await page.evaluate(({workspace})=>localStorage.getItem(`decifold:views:${workspace}:Kevin`)?.includes('Existing saved view'),{workspace:s.id}),'Existing saved graph views migrate without losing data');
   assert.equal(await page.title(),'decifold');
@@ -136,6 +152,16 @@ try {
   const measure=async locator=>{await locator.waitFor();return locator.boundingBox();};
   const until=async(check,message)=>{for(let i=0;i<80;i++){if(check())return;await page.waitForTimeout(50);}assert.fail(message);};
   assert.equal(await viewport.getByRole('button',{name:'Decision Marketing budget',exact:true}).getAttribute('data-size'),'10','Legacy size 5 maps to scale 10');
+  for(const size of [{width:320,height:568},{width:667,height:375}]){
+    await page.setViewportSize(size);
+    const filters=page.locator('.map-filters summary');
+    await filters.click();
+    const bounds=await page.locator('.map-filters .bar').boundingBox();
+    assert.ok(bounds&&bounds.x>=0&&bounds.x+bounds.width<=size.width&&bounds.y+bounds.height<=size.height,'Map filters fit a narrow or short screen');
+    await filters.press('Escape');
+    assert.equal(await page.locator('.map-filters[open]').count(),0);
+  }
+  await page.setViewportSize({width:1280,height:850});
   const longTitle='Marketing preparation before launch';
   const longTitleNode=viewport.getByRole('button',{name:`Decision ${longTitle}`,exact:true});
   await longTitleNode.locator('.force-node-dot').hover();
@@ -166,6 +192,7 @@ try {
   assert.ok(savedLayout.positions.length>=await nodes.count(),'Every rendered node is saved, not only dragged nodes');
   assert.equal(savedLayout.pins.length,0);
   await page.reload();
+  await chooseWorkspace();
   await campaignNode.waitFor();
   assert.deepEqual(await coordinates(),rememberedCoordinates,'Refresh restores every node coordinate exactly');
   assert.equal((await campaignNode.getAttribute('class')).includes('pinned'),false);
@@ -258,6 +285,23 @@ try {
   assert.equal(await page.getByRole('button',{name:'Search workspace'}).getAttribute('aria-keyshortcuts'),'Meta+K Control+K');
   await page.keyboard.press('Control+k');
   const palette=page.getByRole('dialog',{name:'Search workspace'});
+  const searchViewport=await page.evaluate(()=>({width:innerWidth,height:innerHeight}));
+  for(const size of [{width:1440,height:850},{width:390,height:400}]) {
+    await page.setViewportSize(size);
+    const scroll=await palette.evaluate(dialog=>{
+      const results=dialog.querySelector('.command-results');
+      results.scrollTop=results.scrollHeight;
+      return {outer:dialog.scrollHeight-dialog.clientHeight,inner:results.scrollHeight-results.clientHeight,
+        moved:results.scrollTop,thin:getComputedStyle(results).scrollbarWidth};
+    });
+    assert.ok(scroll.outer<=1,'Search dialog does not create a second scrolling area');
+    assert.ok(scroll.inner>0&&scroll.moved>0,'Search results remain scrollable');
+    assert.equal(scroll.thin,'thin','Search uses a compact scrollbar');
+    await palette.getByRole('searchbox').press('ArrowUp');
+    assert.ok(await palette.getByRole('searchbox').isVisible(),'Search header stays visible during keyboard navigation');
+    if(process.env.DECIFOLD_CAPTURE_DIR)await page.screenshot({path:process.env.DECIFOLD_CAPTURE_DIR+`/search-scroll-${size.width}.png`});
+  }
+  await page.setViewportSize(searchViewport);
   await palette.getByRole('searchbox').fill('Prepare campaign');
   await palette.getByRole('searchbox').press('Enter');
   await inspector.getByRole('heading',{name:'Prepare campaign'}).waitFor();
@@ -433,6 +477,7 @@ try {
   assert.equal(await page.getByText('Private fixture page',{exact:true}).count(),0);
   actor='GraphViewer';
   await page.reload();
+  await chooseWorkspace();
   await viewport.getByRole('button',{name:'Meeting Launch kickoff',exact:true}).locator('.force-node-dot').click();
   assert.equal(await page.getByRole('button',{name:'Connect from here'}).count(),0,'Viewers can inspect but cannot author links');
   assert.equal(await inspector.getByRole('button',{name:'Edit meeting',exact:true}).count(),0);
@@ -450,6 +495,7 @@ try {
     for(let a=0;a<28;a++)act('action',{title:`Department task ${i}-${a}`,initiative:group,assignee:a===0?'Kevin':undefined});
   }
   await page.reload();
+  await chooseWorkspace();
   await page.locator('.graph-display > summary').click();
   await page.getByRole('button',{name:'Expand initiative records'}).waitFor();
   assert.equal(await nodes.count(),4);
@@ -472,6 +518,7 @@ try {
   await page.getByRole('combobox',{name:'Saved graph views'}).selectOption('My delivery work');
   assert.equal(await page.getByRole('combobox',{name:'Map mode'}).inputValue(),'My Work');
   await page.reload();
+  await chooseWorkspace();
   await page.getByText('Add to map',{exact:true}).click();
   await page.getByRole('button',{name:'New portal',exact:true}).click();
   const portalDialog=page.getByRole('dialog',{name:'New portal'});
@@ -568,6 +615,7 @@ try {
   portalCommand(s,'portalPlace',{record:second,portal:operations},{...fixtureContext,id:crypto.randomUUID()});
   act('edge',{kind:'DEPENDS_ON',from:first,to:second});
   await page.reload();
+  await chooseWorkspace();
   await viewport.getByRole('button',{name:'Portal Operations gateway',exact:true}).waitFor();
   assert.ok(await viewport.locator('.force-edge[data-kind="CONTAINS"]').count()>=2);
   assert.equal(await viewport.locator('.force-node.portal .force-node-label').first().evaluate(el=>getComputedStyle(el,'::before').content),'none');
@@ -619,6 +667,7 @@ try {
     .evaluate(el=>getComputedStyle(el,'::after').content),'none','Pinned Portals no longer show a floating dot');
   await inspector.getByRole('button',{name:'Unpin position',exact:true}).waitFor();
   await page.reload();
+  await chooseWorkspace();
   assert.ok((await viewport.getByRole('button',{name:'Portal Operations gateway',exact:true}).getAttribute('class')).includes('pinned'));
   assert.equal(await viewport.getByRole('button',{name:'Portal Operations gateway',exact:true}).evaluate(el=>getComputedStyle(el).getPropertyValue('--entity').trim()),'#00856a','Portal color persists after reload');
   assert.equal(await viewport.getByRole('button',{name:'Portal Delivery gateway',exact:true}).count(),0);
@@ -629,13 +678,15 @@ try {
   await page.locator('.record-picker').getByRole('button',{name:'Launch on February 1',exact:true}).first().click();
   await inspector.getByRole('button',{name:'Set review date',exact:true}).click();
   const reviewDialog=page.getByRole('dialog',{name:'Set review date',exact:true});
-  await reviewDialog.getByLabel('Review date',{exact:true}).fill('2026-12-10');
+  // Keep the review in the future regardless of when this regression runs.
+  const reviewDay=new Date(Date.now()+7*86400000).toISOString().slice(0,10);
+  await reviewDialog.getByLabel('Review date',{exact:true}).fill(reviewDay);
   await reviewDialog.getByLabel('Responsible person',{exact:true}).selectOption('Kevin');
   await reviewDialog.getByRole('button',{name:'Save review date',exact:true}).click();
-  assert.equal(s.decisions[ids.decisions.launch].review.due,'2026-12-10');
-  await inspector.getByText('Review on · 2026-12-10',{exact:true}).waitFor();
-  assert.equal(enqueueDecisionReviews(s,'2026-12-10T00:00:00Z'),1);
-  assert.equal(enqueueDecisionReviews(s,'2026-12-10T01:00:00Z'),0);
+  assert.equal(s.decisions[ids.decisions.launch].review.due,reviewDay);
+  await inspector.getByText(`Review on · ${reviewDay}`,{exact:true}).waitFor();
+  assert.equal(enqueueDecisionReviews(s,`${reviewDay}T00:00:00Z`),1);
+  assert.equal(enqueueDecisionReviews(s,`${reviewDay}T01:00:00Z`),0);
   await page.getByRole('button',{name:/^Inbox/}).click();
   await page.getByRole('heading',{name:'Inbox',exact:true}).waitFor();
   await page.getByRole('button',{name:'Refresh',exact:true}).click();
@@ -785,6 +836,7 @@ try {
   // The restricted member opens in the entry Portal and never sees the organization canvas or hidden records.
   actor='Sarah';
   await page.reload();
+  await chooseWorkspace();
   await page.locator('.portal-breadcrumb').getByRole('button',{name:'Product gateway',exact:true}).waitFor();
   assert.equal(await page.locator('.portal-breadcrumb').getByRole('button',{name:'Organization',exact:true}).count(),0);
   assert.equal(await page.getByRole('button',{name:'Administration',exact:true}).count(),0,'Administration is for administrators only');
@@ -796,6 +848,7 @@ try {
   assert.equal(await page.getByRole('combobox',{name:'Workspace section'}).locator('option',{hasText:'Administration'}).count(),0);
   actor='Kevin';
   await page.reload();
+  await chooseWorkspace();
   await page.getByRole('heading',{name:'Decision map',exact:true}).waitFor();
   // Decision Checks are edited on the initiative page, including by non-admin initiative maintainers.
   const openInitiative=async()=>{
@@ -820,6 +873,7 @@ try {
   act('initiativeGovernance',{id:initiative,editors:['Maya'],maintainers:['Maya'],reviewers:[],minimum:1,reason:'Maya maintains launch policy'});
   actor='Maya';
   await page.reload();
+  await chooseWorkspace();
   await page.getByRole('heading',{name:'Decision map',exact:true}).waitFor();
   assert.equal(await page.getByRole('button',{name:'Administration',exact:true}).count(),0);
   checks=await openInitiative();
@@ -831,16 +885,19 @@ try {
   await until(()=>Object.values(s.collaboration.rules).some(rule=>rule.initiative===initiative&&rule.rule.kind==='REVIEWER_MIN'&&rule.rule.count===3),'Maintainer edits the check');
   actor='GraphViewer';
   await page.reload();
+  await chooseWorkspace();
   await page.getByRole('heading',{name:'Decision map',exact:true}).waitFor();
   checks=await openInitiative();
   await checks.locator('.check-text').getByText('At least 3 independent reviewers',{exact:true}).waitFor();
   assert.equal(await checks.getByRole('button',{name:'New Decision Check',exact:true}).count(),0,'Viewers read checks without editing');
   actor='Kevin';
   await page.reload();
+  await chooseWorkspace();
   await page.getByRole('heading',{name:'Decision map',exact:true}).waitFor();
   // UI-04: real long registers must not push secondary navigation below the viewport.
   for(let index=0;index<150;index++)act('action',{initiative,title:`Operations readiness task ${index+1}`});
   await page.reload();
+  await chooseWorkspace();
   await page.getByRole('heading',{name:'Decision map',exact:true}).waitFor();
   assert.equal(await page.getByRole('button',{name:'New decision',exact:true}).evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(32, 32, 36)','Light primary action is neutral charcoal');
   await page.getByRole('button',{name:'Actions',exact:true}).click();
@@ -884,6 +941,7 @@ try {
   act('decision',{initiative,title:'Sort decision B'});
   for(const suffix of ['A','B','C'])act('proposal',{decision:sortDecision,title:'Sort proposal '+suffix,rationale:'Sorting fixture',owner:'Kevin',reviewers:[]});
   await page.reload();
+  await chooseWorkspace();
   await page.getByRole('heading',{name:'Decision map',exact:true}).waitFor();
   const registerTitles=()=>page.locator('.register .register-title').allTextContents();
   for(const kind of ['Actions','Decisions','Proposals']){
@@ -941,10 +999,15 @@ try {
     if(process.env.DECIFOLD_CAPTURE_DIR)await page.screenshot({path:process.env.DECIFOLD_CAPTURE_DIR+`/proposal-neutral-${theme}.png`,fullPage:true});
   }
   // READY-01: Jira issue panel deep links open the record; Rovo users can ask the Decifold agent about a decision.
+  await page.setViewportSize({width:390,height:844});
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'Dark phone layout stays within the viewport');
+  if(process.env.DECIFOLD_CAPTURE_DIR)await page.screenshot({path:process.env.DECIFOLD_CAPTURE_DIR+'/proposal-dark-phone.png',fullPage:true});
+  await page.setViewportSize({width:1440,height:960});
   assert.equal(await page.getByRole('button',{name:'Ask Decifold',exact:true}).count(),0,'No agent button without Rovo');
   actor='Kevin';
   await page.addInitScript(({workspace,record})=>{window.fixtureDeepLink=`/record/${workspace}/${record}`;window.fixtureRovo=true;},{workspace:s.id,record:ids.decisions.readiness});
   await page.reload();
+  await chooseWorkspace();
   await page.getByRole('heading',{name:'Product readiness target',exact:true}).waitFor();
   assert.equal(await page.evaluate(()=>window.fixtureDeepLinkReplaced),'/','The deep link is consumed so later navigation starts clean');
   await page.getByRole('button',{name:'Ask Decifold',exact:true}).click();
@@ -954,7 +1017,16 @@ try {
   assert.match(asked.prompt,/Product readiness target/);
   await page.addInitScript(({workspace})=>{window.fixtureDeepLink=`/record/${workspace}/${'2'.repeat(8)}-2222-4222-8222-${'2'.repeat(12)}`;},{workspace:s.id});
   await page.reload();
+  await chooseWorkspace();
   await page.getByText('That record is not available to you.').waitFor();
+  s.actions[ids.actions.campaign].jira={linked:true};
+  await page.getByRole('button',{name:'Actions',exact:true}).click();
+  const refreshActions=page.getByRole('button',{name:'Refresh',exact:true});
+  await refreshActions.click();
+  await until(()=>jiraReads===1,'A linked action fetches its Jira status');
+  await refreshActions.click();
+  await until(()=>jiraReads===2,'Explicit refresh on the same tab reloads Jira status');
+  delete s.actions[ids.actions.campaign].jira;
   await page.getByRole('button',{name:'Switch workspace',exact:true}).click();
   await page.getByRole('heading',{name:'Workspaces',exact:true}).waitFor();
   assert.equal(await page.getByRole('button',{name:'Create demo workspace',exact:true}).count(),0);

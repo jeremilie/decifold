@@ -30,7 +30,7 @@ const bundle=await build({entryPoints:['src/issue-panel.ts'],bundle:true,write:f
     b.onLoad({filter:/.*/,namespace:'test'},()=>({contents:`
       export const invoke = async op => op==='issueContext' ? {ok:true,value:window.fixtureIssue} : {ok:false,message:'unexpected'};
       export const view = {theme:{enable:async()=>undefined}};
-      export const router = {navigate:async location=>{window.fixtureNavigated=location;}};
+      export const router = {navigate:async location=>{if(window.rejectNavigation)throw new Error('Navigation denied');window.fixtureNavigated=location;}};
       export const rovo = {isEnabled:async()=>Boolean(window.fixtureRovo),open:async payload=>{window.fixtureRovoOpened=payload;}};`}));
   }}]});
 const browser=await chromium.launch(process.env.DECIFOLD_CHROME?{executablePath:process.env.DECIFOLD_CHROME}:{});
@@ -66,6 +66,17 @@ try {
   const asked=await linked.evaluate(()=>window.fixtureRovoOpened);
   assert.equal(asked.agentKey,'decifold-agent');
   assert.match(asked.prompt,/LAUNCH-7/);
+
+  await linked.evaluate(()=>{window.rejectNavigation=true;});
+  const jump=linked.getByRole('button',{name:'Open in decifold',exact:true});
+  await jump.click();
+  await linked.getByRole('alert').waitFor();
+  await linked.evaluate(()=>{window.rejectNavigation=false;});
+  await jump.click();
+  assert.equal(await linked.getByRole('alert').count(),0);
+  await linked.setViewportSize({width:280,height:640});
+  await linked.evaluate(()=>document.querySelector('h2').textContent='LongTitle'.repeat(30));
+  assert.ok(await linked.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Long titles wrap in narrow issue panels');
 
   const noRovo=await open('linked',false);
   await noRovo.getByRole('heading',{name:'Launch on February 1',exact:true}).waitFor();

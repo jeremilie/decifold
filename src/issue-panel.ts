@@ -31,7 +31,16 @@ function day(value: string | null) {
 }
 function button(label: string, onClick: () => Promise<unknown>, primary = false) {
   const b = el('button', { type: 'button', textContent: label, className: primary ? 'primary' : '' });
-  b.addEventListener('click', () => { void onClick().catch(() => undefined); });
+  const error = el('p', { className: 'notice warn', role: 'alert' });
+  b.addEventListener('click', async () => {
+    b.disabled = true;
+    error.remove();
+    try { await onClick(); }
+    catch {
+      error.textContent = 'Could not open ' + (label.startsWith('Ask') ? 'the Decifold agent' : 'decifold') + '. Try again.';
+      b.after(error);
+    } finally { b.disabled = false; }
+  });
   return b;
 }
 /** Opens the record in decifold's global page; the page reads this path on start. */

@@ -54,9 +54,9 @@ Required runtime: Forge Node.js 22. The manifest declares Jira application/issue
 
 ## Snapshot and verification scope
 
-Package version: **0.4.1**. Runtime source reference: **5bb52f9**. This clean source snapshot was taken from canonical revision **6e828d4**. [SOURCE-SNAPSHOT.json](SOURCE-SNAPSHOT.json) records file hashes and publication scope. The public repository starts with a clean history; private development history, internal agent knowledge, configurations, exports, recordings and raw hosted evidence are excluded.
+Package version: **0.4.1**. Runtime source reference: **92f946f**. This clean source snapshot was taken from canonical revision **92f946f**. [SOURCE-SNAPSHOT.json](SOURCE-SNAPSHOT.json) records file hashes and publication scope. The public repository starts with a clean history; private development history, internal agent knowledge, configurations, exports, recordings and raw hosted evidence are excluded.
 
-The unchanged runtime source previously passed 125 ordinary and isolated regression tests, type/build/browser checks and bounded hosted acceptance. Those are historical results for the recorded source, not a claim that every reader's clone or tenant configuration has been tested. Fresh public-link installation and empty-workspace startup were verified on an authorized Jira-only sandbox. The personal sample's fictional-author walkthrough is not proof of review by two independent humans.
+This revision passed 125 regression tests, TypeScript checking, the build and three synthetic browser suites. Earlier isolated security execution and bounded hosted acceptance retain their original source and scope. These checks do not cover every tenant configuration. Fresh public-link installation and empty-workspace startup were verified on an authorized Jira-only sandbox. The personal sample's fictional-author walkthrough is not proof of review by two independent humans.
 
 ## Rights and third-party notices
 

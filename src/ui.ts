@@ -147,7 +147,7 @@ async function refresh() {
   }
   catch(error) {
     model=null;project='';report=null;scenario=null;plan=null;historyAudit=null;
-    jiraResults.clear();clearProfiles();
+    clearJiraStatuses();clearProfiles();
     // Reconcile the chooser with current membership after access is lost.
     workspaces=[];workspaceCursor=undefined;
     await loadWorkspaces().catch(()=>{});
@@ -157,7 +157,7 @@ async function refresh() {
 async function go(workspace:string) {
   sampleDeleteArmed=false;currentPortal='';actionFilter='';decisionFilter='';proposalFilter='';mine=false;resetRecordOrders();
   planningOpen=false;settingsSection='';adminSection='';accessDraft=null;
-  model=null;project=workspace;linkSource='';linkTarget='';editingLink='';focused=false;resetGraphView();selected='';initiative='';report=null;sourceDraft=null;scenario=null;plan=null;historyAudit=null;auditCursor=null;auditPrevious=[];nextAudit=null;jiraResults.clear();clearProfiles();await refresh();
+  model=null;project=workspace;linkSource='';linkTarget='';editingLink='';focused=false;resetGraphView();selected='';initiative='';report=null;sourceDraft=null;scenario=null;plan=null;historyAudit=null;auditCursor=null;auditPrevious=[];nextAudit=null;clearJiraStatuses();clearProfiles();await refresh();
   if(model)currentPortal=entryPortal(model);
 }
 async function run(action:()=>Promise<unknown>,message='') {
@@ -353,8 +353,8 @@ function sampleBanner(s:Model):HTMLElement {
   const remove=!admin?[]:sampleDeleteArmed?[
     button('Delete sample permanently',()=>run(async()=>{
       await call('privacyErase',{workspace:s.id,confirmation:`ERASE ${s.title}`,revision:s.revision});
-      sampleDeleteArmed=false;sampleGuide=false;project='';model=null;clearSource();jiraResults.clear();clearProfiles();await loadWorkspaces();
-    },'Sample workspace deleted.'),'danger'),
+      sampleDeleteArmed=false;sampleGuide=false;project='';model=null;clearSource();clearJiraStatuses();clearProfiles();await loadWorkspaces();
+    },'Sample workspace erasure queued.'),'danger'),
     button('Cancel',()=>{sampleDeleteArmed=false;render();})]:
     [button('Delete sample',()=>{sampleDeleteArmed=true;render();})];
   const banner=elem('section',{className:'sample-banner'},
@@ -416,18 +416,20 @@ function meetingIntake(meeting:Workspace['meetings'][string],editor:boolean) {
 }
 function initiativesAndMeetings(s:Model,editor:boolean) {
   const detail=s.meetings[selected];
-  return [listPanel('Historical evidence',visible(s.meetings).map(m=>row(button(m.title,()=>openDetails(m.id),'link'),label(name(m.initiative??'')),pill(m.date??'No date')))),
+  return [registerPanel('Historical evidence',visible(s.meetings).map(m=>registerRow(m.id,m.title,()=>openDetails(m.id),null,[m.initiative?name(m.initiative):null,m.date??'No date']))),
     ...(detail?[box(detail.title,elem('p',{className:'note',text:detail.notes}),sub(`Organizer ${detail.organizer??'Unknown'} · ${detail.timeZone??'UTC'}`),
       ...(detail.description?[sub(detail.description)]:[]),
       ...(detail.time?[sub('Time '+detail.time)]:[]),
       ...(detail.agenda?[elem('p',{className:'note',text:detail.agenda})]:[]),
       ...(detail.followUps?.length?[elem('h3',{text:'Follow-ups'}),...detail.followUps.map(entry=>row(
-        elem('p',{className:'note',text:entry.notes}),sub(new Date(entry.at).toLocaleString())))]:[]),
+        elem('p',{className:'note',text:entry.notes}),sub(when(entry.at))))]:[]),
       ...(detail.participants?.length?[sub('Participants: '+detail.participants.join(', '))]:[]),
       ...(detail.follows?[sub('Follows '+name(detail.follows))]:[]),
-      ...Object.values(s.decisions).filter(d=>d.meeting===detail.id).map(d=>button(d.title,()=>change('Decisions',d.id))),
-      ...Object.values(s.actions).filter(a=>a.sourceMeeting===detail.id).map(a=>button(a.title,()=>change('Actions',a.id))),button('View on map',()=>change('Graph',detail.id))),meetingIntake(detail,false),
-      
+      // Records decided in this meeting, as one spaced group of links.
+      elem('div',{className:'button-group meeting-links'},
+        ...Object.values(s.decisions).filter(d=>d.meeting===detail.id).map(d=>button(d.title,()=>change('Decisions',d.id))),
+        ...Object.values(s.actions).filter(a=>a.sourceMeeting===detail.id).map(a=>button(a.title,()=>change('Actions',a.id))),button('View on map',()=>change('Graph',detail.id)))),meetingIntake(detail,false),
+
       ]:[]),
     ...(editor?[
     ...(!initiative||canManageInitiative(s,s.actor,initiative)?[form(initiative?'Edit initiative':'New initiative',[field('title','Name',{value:s.initiatives[initiative]?.title}),
@@ -869,7 +871,7 @@ function proposalDetail(s:Model,p:Workspace['proposals'][string],editor:boolean,
     table(['Field','Suggested value'],Object.entries(report.mergeDraft).map(([field,value])=>[field,format(value)]))));
   const discussion=s.collaboration.comments[p.id]??[];
   const thread=inspectorSection('Discussion',...(discussion.length?discussion.map(comment=>elem('div',{className:'comment'},
-    elem('div',{className:'comment-meta'},person(s,comment.actor),elem('small',{text:new Date(comment.at).toLocaleString()})),
+    elem('div',{className:'comment-meta'},person(s,comment.actor),elem('small',{text:when(comment.at)})),
     elem('p',{className:'note',text:comment.text}))):[sub('No comments yet.')]));
   if(editor)thread.append(composer(form('Add a comment',[field('text','Comment',{type:'textarea'})],data=>write('comment',{...data,proposal:p.id}),'Post comment')));
   review.append(thread);
@@ -886,12 +888,15 @@ function jiraControls(a:RenderedAction,editor:boolean,onMap=false) {
   panel.classList.add('jira-controls');
   if(a.jira) {
     const stale=Boolean(saved?.checkedAt&&Date.now()-Date.parse(saved.checkedAt)>=15*60_000);
-    panel.append(sub(saved?.available?`${stale?'Stale status':`${saved.key} · ${saved.state?.replaceAll('_',' ')}`} · Checked ${new Date(saved.checkedAt!).toLocaleString()}`:
+    panel.append(sub(saved?.available?`${stale?'Stale status':`${saved.key} · ${saved.state?.replaceAll('_',' ')}`} · Checked ${when(saved.checkedAt!)}`:
       saved?.temporary?'Jira is temporarily unavailable. Refresh later.':saved?'Jira issue unavailable or access denied.':'Linked issue · status unknown until refreshed'),
       button('Refresh Jira status',()=>run(async()=>{
         jiraResults.delete(a.id);
-        jiraResults.set(a.id,await call('jiraStatus',{action:a.id}));
-        window.setTimeout(()=>render(),15*60_000);
+        const generation=jiraGeneration;
+        const row=await call<NonNullable<typeof saved>>('jiraStatus',{action:a.id});
+        if(generation!==jiraGeneration)return;
+        jiraResults.set(a.id,row);
+        window.setTimeout(()=>{if(generation===jiraGeneration&&jiraResults.size)render();},15*60_000);
       })));
     if(saved?.key&&!stale)panel.append(button('Open in Jira',()=>run(async()=>{
       const context=await view.getContext();
@@ -941,13 +946,21 @@ function jiraControls(a:RenderedAction,editor:boolean,onMap=false) {
 }
 // Caller-scoped batch read of linked Jira issues; results live only in this session (15-minute freshness).
 let jiraAutoKey='';
+let jiraGeneration=0;
+function clearJiraStatuses(){
+  jiraGeneration++;
+  jiraResults.clear();
+  jiraAutoKey='';
+}
 async function refreshJiraStatuses(ids:string[]) {
+  const generation=jiraGeneration;
   for(let offset=0;offset<ids.length;offset+=100){
     const result=await call<{temporary:boolean;rows:Record<string,{available:boolean;key?:string;state?:string;checkedAt:string}>}>('jiraStatuses',{actions:ids.slice(offset,offset+100)});
+    if(generation!==jiraGeneration)return;
     if(result.temporary)throw new Error('Jira is temporarily unavailable. Try again later.');
     for(const [id,row] of Object.entries(result.rows))jiraResults.set(id,row);
   }
-  window.setTimeout(()=>render(),15*60_000);
+  window.setTimeout(()=>{if(generation===jiraGeneration&&jiraResults.size)render();},15*60_000);
 }
 function linkedJiraActions(actions:RenderedAction[]){return actions.filter(action=>action.jira&&!action.archived).map(action=>action.id);}
 function jiraRefreshButton(ids:string[]) {
@@ -1024,7 +1037,7 @@ function actions(s:Model,editor:boolean){
     if(a.description)view.append(inspectorSection('Description',elem('p',{className:'note',text:a.description})));
     for(const [id,o] of open){
       const version=s.versions[o.version];
-      if(o.resolved)view.append(inspectorSection('Reassessment resolved',sub(`Decision version ${version.number} · ${new Date(o.resolved).toLocaleString()}`)));
+      if(o.resolved)view.append(inspectorSection('Reassessment resolved',sub(`Decision version ${version.number} · ${when(o.resolved)}`)));
       else if(mayEdit||s.actor===a.assignee)view.append(elem('div',{className:'callout-row'},
         callout(`The implemented decision published version ${version.number}. Confirm this action is still appropriate.`),
         composer(form(`Reassess after version ${version.number}`,[
@@ -1230,7 +1243,7 @@ function saveCanvasLayout(){const control=root.querySelector('.pin-action');if(c
 
 let selectedGraphEdge:GraphEdge|undefined;
 let browseGraph=false;
-function resetGraphView(){resetMapFilters();layoutKey='';graphView={positions:new Map(),pins:new Map()};selectedGraphEdge=undefined;browseGraph=false;}
+function resetGraphView(){graphDisplayOpen=false;resetMapFilters();layoutKey='';graphView={positions:new Map(),pins:new Map()};selectedGraphEdge=undefined;browseGraph=false;}
 const relationNames:Record<string,string>={RELATED_TO:'Related to',IMPLEMENTS:'Implements',DEPENDS_ON:'Depends on',BLOCKS:'Blocks',CONTRIBUTES_TO:'Contributes to'};
 const relationName=(kind:string)=>relationNames[kind]??kind.toLowerCase().replaceAll('_',' ');
 const graphGroups=[
@@ -1313,7 +1326,7 @@ function peopleList(s:Model,ids:string[]) {
 let profileSession=0;
 function clearProfiles(){
   profileSession++;people.clear();pendingPeople.clear();privacyReview=null;
-  memberSearch=null;memberChoice=null;addingPeople=false;accessDraft=null;memberQuery='';memberFilter='';portalFocus='';resetArmed=false;
+  memberSearch=null;addingPeople=false;accessDraft=null;memberQuery='';memberFilter='';portalFocus='';resetArmed=false;
   // A delayed presentation write belongs to the workspace that scheduled it.
   pendingSize=null;window.clearTimeout(sizeTimer);
 }
@@ -1424,6 +1437,8 @@ function actionProgress(actions:RenderedAction[]) {
     states.filter(state=>state==='UNKNOWN').length);
 }
 const stamp=(value:string)=>new Date(value).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+/** Date and time without seconds, matching stamp(): used for activity, audit, comments and notifications. */
+const when=(value:string|number|Date)=>new Date(value).toLocaleString(undefined,{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
 function recordJump(s:Model,id:string) {
   const title=Object.hasOwn(s.members,id)?personName(s,id):name(id);
   const link=button(title,()=>jumpToRecord(id),'link');
@@ -1507,7 +1522,6 @@ function recordOverview(s:Model,record:GraphRecord,editor:boolean) {
   const props=elem('dl',{className:'inspector-properties'});
   const primary=elem('div',{className:'inspector-actions'});
   const notes:Node[]=[];
-  const repo=s.initiatives[record.initiative??id];
   if(record.initiative)property(props,'Initiative',recordJump(s,record.initiative));
   const d=s.decisions[id],p=s.proposals[id],a=s.actions[id],m=s.meetings[id],i=s.initiatives[id];
   const doc=s.collaboration.documents?.[id];
@@ -1774,7 +1788,19 @@ function network(s:Model,editor:boolean) {
       },'Graph view saved'))),
       ...(views.length?[composer(form('Remove saved view',[optionField('name','View',views.map(item=>[item.name,item.name]))],
         data=>run(async()=>putViews(views.filter(view=>view.name!==data.name)),'Graph view removed')))]:[])));
+  // Each filter shows its name above it; the accessible name stays on the select.
+  const shown:Record<string,string>={'Map mode':'Mode','Filter relationship type':'Relationships','Filter record type':'Record types','Filter graph status':'Status','Saved graph views':'Saved views'};
+  filters.querySelectorAll<HTMLSelectElement>('.bar > select').forEach(select=>{
+    const text=shown[select.getAttribute('aria-label')??''];if(!text)return;
+    const wrap=elem('div',{className:'filter-field'},elem('span',{text}));select.replaceWith(wrap);wrap.append(select);
+  });
   filters.open=Boolean(relationshipFilter||graphStatus||graphType||mapMode!=='Overview');
+  filters.onkeydown=event=>{
+    if(event.key==='Escape'&&!event.defaultPrevented&&
+      !(event.target instanceof Element&&event.target.closest('dialog'))){
+      filters.open=false;filters.querySelector('summary')?.focus();
+    }
+  };
   filters.querySelector('summary')?.prepend(icon('filter'));
   const controls=elem('div',{className:'map-controls'},
     iconButton('Inspect records','search',()=>{
@@ -2031,10 +2057,9 @@ function auditTarget(s:Model,id:string) {
 }
 type MemberLookupMode='name'|'email'|'accountId';
 let memberSearch:{mode:MemberLookupMode;query:string;rows:{accountId:string;displayName:string;member:string|null}[]}|null=null;
-let memberChoice:{accountId:string;displayName:string}|null=null;
 function workspaceAudit(s:Model) {
   // Readable audit: people by display name and events in plain language; raw identifiers stay out of view.
-  const rows=(historyAudit??s.audit.slice().reverse()).map(log=>elem('tr',{},elem('td',{text:new Date(log.at).toLocaleString()}),
+  const rows=(historyAudit??s.audit.slice().reverse()).map(log=>elem('tr',{},elem('td',{text:when(log.at)}),
     elem('td',{},person(s,log.actor)),elem('td',{text:recordState(log.action)}),elem('td',{text:auditTarget(s,log.target)}),elem('td',{text:/^[0-9a-f]{64}$/.test(log.reason??'')?'Reviewed impact fingerprint recorded':log.reason??'—'})));
   const head=elem('tr',{},...['When','Person','Event','Record','Reason'].map(text=>{const cell=elem('th',{text});cell.scope='col';return cell;}));
   const scroll=elem('div',{className:'table-scroll'},elem('table',{},elem('thead',{},head),elem('tbody',{},...rows)));
@@ -2156,7 +2181,7 @@ function inbox(s:Model) {
   return [listPanel('Notifications',(s.collaboration.inbox[s.actor]??[]).slice().reverse().map(item=>{
     const entry=elem('div',{className:'notification'+(item.read?'':' is-unread')},
       elem('div',{className:'register-main'},elem('span',{className:'notification-type',text:recordState(item.type.replaceAll(' ','_'))}),
-        elem('span',{className:'register-meta',text:`${name(item.target)} · ${new Date(item.at).toLocaleString()}`})),
+        elem('span',{className:'register-meta',text:`${name(item.target)} · ${when(item.at)}`})),
       button('Open',()=>openTarget(s,item.target),'link'),
       ...(!item.read?[button('Mark read',()=>write('readInbox',{id:item.id}),'subtle')]:[]));
     entry.classList.add('row');entry.dataset.type=item.type;
@@ -2199,7 +2224,7 @@ function inboxPage(s:Model) {
   ].filter((section):section is HTMLElement=>Boolean(section));
   const panel=elem('section',{className:'surface record-view inbox-view'},
     recordHeader('Needs your attention',groups.length?'Your queue':'You are all caught up',[],
-      [button('Refresh',()=>run(async()=>{jiraResults.clear();await refresh();}),'subtle')]),
+      [button('Refresh',()=>run(async()=>{clearJiraStatuses();await refresh();}),'subtle')]),
     ...(groups.length?groups:[sub('No reviews, returned proposals, revalidations, reassessments or overdue actions are waiting for you.')]));
   const [notifications]=inbox(s);notifications.querySelector('h2')?.remove();
   const history=elem('details',{className:'notifications'},elem('summary',{},elem('span',{text:'Notification history'})),notifications);
@@ -2482,7 +2507,6 @@ function addPeoplePanel(s:Model) {
   search.onsubmit=event=>{
     event.preventDefault();
     void run(async()=>{
-      memberChoice=null;
       const query=input.value;
       const method=mode.value as MemberLookupMode;
       clearResults();
@@ -2736,7 +2760,8 @@ function governanceSection(s:Model):Node[] {
   if(admin)content.push(settingGroup('Review policy','Minimum independent reviewers for every proposal. Changing it resets proposals in review.',
     form('Review policy',[field('minimum','Minimum independent reviewers',{type:'number',value:s.collaboration.policy.minimum}),field('reason','Reason')],
       data=>write('reviewPolicy',data),'Save policy')));
-  content.push(settingGroup('Decision Checks','Rules evaluated in every impact report.',...structuredChecks(s)));
+  const checks=structuredChecks(s);checks[0]?.querySelector?.('h2')?.remove();
+  content.push(settingGroup('Decision Checks','Rules evaluated in every impact report.',...checks));
   if(admin){
     const current=s.constraints[selected];
     content.push(settingGroup('Date rules','Ordering rules between decision dates.',
@@ -2756,7 +2781,7 @@ function governanceSection(s:Model):Node[] {
   return content;
 }
 function recordsSection(s:Model):Node[] {
-  const content:Node[]=[settingGroup('Archive records','Archived records leave the map and registers; their history is kept.',
+  const content:Node[]=[...(s.collaboration.sample?[sampleBanner(s)]:[]),settingGroup('Archive records','Archived records leave the map and registers; their history is kept.',
     form('Archive record',[optionField('id','Record',options({...s.actions,...s.decisions,...s.meetings,...s.milestones,...s.collaboration.documents},true)),
       field('reason','Reason')],data=>write('archive',data)))];
   const archived=Object.values(portalInfo(s).nodes).filter(portal=>portal.archived&&portalAccess(s,s.actor,portal.id,true));
@@ -2787,7 +2812,7 @@ function privacySection(s:Model) {
     settingRow('Erase workspace data','Permanently removes this workspace, including versions and history. Export required records first. Jira issues and Confluence pages need separate retention review.',
       composer(form('Erase workspace data',[field('confirmation',`Type ERASE ${s.title}`)],data=>run(async()=>{
         await call('privacyErase',{workspace:s.id,confirmation:data.confirmation,revision:s.revision});
-        project='';model=null;clearSource();clearProfiles();jiraResults.clear();
+        project='';model=null;clearSource();clearProfiles();clearJiraStatuses();
         await loadWorkspaces();
       },'Workspace erasure queued. The scheduled worker will remove its stored data.'),'Permanently erase workspace'),'Erase workspace data')));
 }
@@ -2800,6 +2825,7 @@ function commandSearch(s:Model) {
   const feedback=elem('div',{className:'command-feedback'});feedback.setAttribute('role','status');
   const close=button('Esc',()=>dialog.close());close.setAttribute('aria-label','Close search');
   dialog.append(elem('div',{className:'command-input'},input,close),results,feedback);
+  let records:GraphRecord[]=[];
   let index=0;let entries:HTMLButtonElement[]=[];
   function select(next:number){
     if(!entries.length)return;
@@ -2812,7 +2838,11 @@ function commandSearch(s:Model) {
     const query=input.value.trim().toLowerCase();
     const commands=['Graph','Inbox','Decisions','Proposals','Actions','Settings',...(adminSections(s).length?['Administration']:[]),...(Object.keys(s.meetings).length?['Evidence']:[])];
     const rationale=(id:string)=>{const d=s.decisions[id];return d?.head?s.versions[d.head]?.content.rationale??'':'';};
-    const hits=graphRecords(s).filter(record=>(record.title+' '+record.kind+' '+rationale(record.id)).toLowerCase().includes(query)).slice(0,12);
+    const hits:GraphRecord[]=[];
+    for(const record of records){
+      if(!query||(record.title+' '+record.kind+' '+rationale(record.id)).toLowerCase().includes(query))hits.push(record);
+      if(hits.length===12)break;
+    }
     entries=[];
     function entry(name:string,kind:string,action:()=>void){
       const result=button('',()=>{dialog.close();action();},'command-option');
@@ -2836,14 +2866,15 @@ function commandSearch(s:Model) {
     if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();select(index+(e.key==='ArrowDown'?1:-1));}
     if(e.key==='Enter'&&entries[index]){e.preventDefault();entries[index].click();}
   };
-  const trigger=iconButton('Search','search',()=>{input.value='';dialog.showModal();input.focus();update();},'workspace-search');
+  const trigger=iconButton('Search','search',()=>{records=graphRecords(s);input.value='';dialog.showModal();input.focus();update();},'workspace-search');
   trigger.setAttribute('aria-label','Search workspace');
   trigger.setAttribute('aria-keyshortcuts','Meta+K Control+K');
   trigger.append(elem('kbd',{text:/Mac/.test(navigator.platform)?'⌘ K':'Ctrl K'}));
-  dialog.onclose=()=>trigger.focus();
+  dialog.onclose=()=>{records=[];trigger.focus();};
   return {trigger,dialog};
 }
 function render() {
+  if(tab!=='Administration'||adminSection!=='records')sampleDeleteArmed=false;
   const mark=elem('img',{className:'mark'});
   mark.src='./brand/decifold-symbol.svg';mark.alt='';
   mark.setAttribute('aria-hidden','true');
@@ -2851,9 +2882,9 @@ function render() {
   const bar=elem('header',{},brand);
   const command=model?commandSearch(model):null;
   const switcher=project?iconButton('Switch workspace','swap',()=>run(async()=>{
-    project='';model=null;clearSource();jiraResults.clear();clearProfiles();await loadWorkspaces();
+    project='';model=null;clearSource();clearJiraStatuses();clearProfiles();await loadWorkspaces();
   }),'switch-workspace',false):null;
-  const shell=elem('main',{className:tab==='Graph'&&model?'shell graph-shell':'shell'});
+  const shell=elem('main',{className:!model?'shell workspace-chooser':tab==='Graph'?'shell graph-shell':'shell'});
   const frame=elem('div',{className:model?'frame has-workspace':'frame'});
   if(model) {
     const mainTabs=['Graph','Inbox','Decisions','Proposals','Actions',...(Object.keys(model.meetings).length?['Evidence']:[])];
@@ -2878,13 +2909,12 @@ function render() {
   if(status){const message=elem('div',{className:'status'+(isError?' error':''),text:status});message.setAttribute('role',isError?'alert':'status');shell.append(message);}
   if(!model) shell.append(elem('h1',{text:'Workspaces'}),...workspacePage().map(panel=>panel instanceof HTMLFormElement?composer(panel):panel));
   else {
-    const s=model;const editor=s.members[s.actor]!=='viewer';const admin=s.members[s.actor]==='admin';
+    const s=model;const editor=s.members[s.actor]!=='viewer';
     const scope=elem('select');scope.setAttribute('aria-label','Filter by initiative');scope.append(new Option('All initiatives',''),
       ...options(s.initiatives).map(([id,title])=>new Option(title,id)));scope.value=initiative;
     scope.onchange=()=>{clearSource();graphView.camera=undefined;selectedGraphEdge=undefined;linkSource='';linkTarget='';editingLink='';focused=false;highlightedPath=[];highlightedRelations=[];initiative=scope.value;graphLimit=75;plan=null;selected='';report=null;render();};
     const settingsView=tab==='Settings'?settingsPage(s):tab==='Administration'?administrationPage(s):null;
     const mast=elem('div',{className:'mast'},elem('h1',{text:tab==='Graph'?'Decision map':tab}),...(settingsView?[]:[scope]));
-    if(s.collaboration.sample)shell.append(sampleBanner(s));
     shell.append(mast);
     let registerTools:HTMLElement|null=null;
     if(['Decisions','Proposals','Evidence','Actions'].includes(tab)){
@@ -2894,7 +2924,7 @@ function render() {
         const replacement=root.querySelector<HTMLInputElement>('.register-tools input[type="search"]');
         replacement?.focus({preventScroll:true});if(replacement&&caret!==null)replacement.setSelectionRange(caret,caret);
       };
-      registerTools=elem('div',{className:'register-tools'},search,button('Refresh',()=>run(async()=>{jiraResults.clear();report=null;await refresh();if(tab==='Proposals'&&model?.proposals[selected]&&!['APPLIED','WITHDRAWN','REJECTED'].includes(model.proposals[selected].state))await inspectReport();}),'subtle'));
+      registerTools=elem('div',{className:'register-tools'},search,button('Refresh',()=>run(async()=>{clearJiraStatuses();report=null;await refresh();if(tab==='Proposals'&&model?.proposals[selected]&&!['APPLIED','WITHDRAWN','REJECTED'].includes(model.proposals[selected].state))await inspectReport();}),'subtle'));
     }
     const map=tab==='Graph'?network(s,editor):null;
     if(!map)activeGraph=null;
@@ -2956,9 +2986,9 @@ function render() {
     else {
       const [first,...rest]=reading;
       const recordTab=['Decisions','Evidence','Actions','Proposals'].includes(tab);
-      const chosen=rest.some(panel=>panel instanceof HTMLElement&&panel.classList.contains('record-view'));
-      if(recordTab&&!chosen&&tab!=='Evidence')rest.unshift(elem('div',{className:'record-empty'},
-        icon(navIcons[tab]),elem('p',{text:`Select ${tab==='Proposals'?'a proposal':tab==='Actions'?'an action':'a decision'} to see its details.`})));
+      const chosen=rest.some(panel=>panel instanceof HTMLElement&&panel.classList.contains('record-view'))||(tab==='Evidence'&&Boolean(s.meetings[selected]));
+      if(recordTab&&!chosen)rest.unshift(elem('div',{className:'record-empty'},
+        icon(navIcons[tab]),elem('p',{text:`Select ${tab==='Proposals'?'a proposal':tab==='Actions'?'an action':tab==='Evidence'?'a meeting':'a decision'} to see its details.`})));
       else if(rest.length===0&&tools.childElementCount===0&&recordTab)
         rest.push(box('Record details',sub('Choose a record from the list.')));
       if(rest.length||tools.childElementCount) {
@@ -2972,11 +3002,11 @@ function render() {
   }
   root.replaceChildren(...(model?[]:[bar]),frame,...(command?[command.dialog]:[]));
   // One automatic caller-scoped refresh per workspace tab visit when linked statuses are missing or stale.
-  if(model&&['Actions','Decisions'].includes(tab)&&!busy){
+  if(model&&!document.hidden&&['Actions','Decisions'].includes(tab)&&!busy){
     const key=`${project}:${tab}`;
     const stale=linkedJiraActions(Object.values(model.actions)).filter(id=>{const row=jiraResults.get(id);
       return !row?.checkedAt||Date.now()-Date.parse(row.checkedAt)>=15*60_000;});
-    if(stale.length&&jiraAutoKey!==key){jiraAutoKey=key;queueMicrotask(()=>void run(()=>refreshJiraStatuses(stale)));}
+    if(stale.length&&jiraAutoKey!==key){jiraAutoKey=key;queueMicrotask(()=>{if(!document.hidden&&jiraAutoKey===key)void run(()=>refreshJiraStatuses(stale));});}
   }
   if(!['Actions','Decisions'].includes(tab))jiraAutoKey='';
   if(model)populatePeople();
@@ -2987,7 +3017,13 @@ document.addEventListener('keydown',event=>{
   const trigger=root.querySelector<HTMLButtonElement>('.workspace-search');
   if(trigger){event.preventDefault();trigger.click();}
 });
-document.addEventListener('visibilitychange',()=>{if(document.hidden){clearSource();jiraResults.clear();render();}});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){
+    const sensitive=Boolean(sourceDraft||jiraResults.size);
+    clearSource();clearJiraStatuses();
+    if(sensitive)render();
+  }else if(model&&['Actions','Decisions'].includes(tab)&&linkedJiraActions(Object.values(model.actions)).length)render();
+});
 // Deep links from the Jira issue panel: /record/<workspace>/<record>. Access is checked by the normal overview.
 async function linkedRecord():Promise<{workspace:string;record:string}|null> {
   try {
@@ -3007,5 +3043,5 @@ void run(async()=>{
     else if(model)throw new Error('That record is not available to you.');
     return;
   }
-  if(workspaces.length===1&&!workspaceCursor)await go(workspaces[0].id);
+  // Workspace entry is always an explicit choice unless a record deep link was supplied.
 });

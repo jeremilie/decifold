@@ -65,6 +65,12 @@ try {
   assert.equal(await page.locator('.shell > section').first().evaluate(node=>node.classList.contains('sample-offer')),true,'The sample is offered first when there are no workspaces');
   assert.equal(await page.getByRole('heading',{name:'Create a workspace'}).count(),0,'Workspace creation still needs Jira administration');
   await offer.getByRole('button',{name:'Open sample workspace'}).click();
+  assert.equal(await page.getByRole('region',{name:'Sample workspace'}).count(),0,'No persistent sample banner');
+  const openSampleTools=async()=>{
+    await page.getByRole('button',{name:'Administration',exact:true}).click();
+    await page.getByRole('button',{name:'Records',exact:true}).click();
+  };
+  await openSampleTools();
   const banner=page.getByRole('region',{name:'Sample workspace'});
   await banner.waitFor();
   await banner.getByText('everyone marked “(sample)” are fictional',{exact:false}).waitFor();
@@ -84,6 +90,7 @@ try {
   assert.ok(stored.audit.slice(1).length>=2&&stored.audit.slice(1).every(row=>row.actor===judge),'Only the real person’s real actions are audited');
   const published=Object.values(stored.versions).find(version=>version.number===3);
   assert.deepEqual(published.reviewers,[judge]);
+  await openSampleTools();
   await banner.locator('.sample-steps li.is-done').nth(1).waitFor();
   assert.deepEqual(await banner.locator('.sample-steps li.is-done strong').allTextContents(),['Review a proposal assigned to you','Publish it and see the ripple effect']);
   await page.getByRole('button',{name:'Hide guide'}).click();
@@ -109,16 +116,21 @@ try {
   await page.getByText('In review',{exact:true}).first().waitFor();
   assert.equal(await page.getByRole('button',{name:'Approve',exact:true}).count(),0,'An author never sees an approve control');
 
-  // Mobile layout keeps the banner within the viewport.
+  // Mobile layout stays within the viewport without a persistent sample banner.
   await page.setViewportSize({width:390,height:844});
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'No horizontal overflow at 390 px');
   if(process.env.DECIFOLD_CAPTURE_DIR)await page.screenshot({path:process.env.DECIFOLD_CAPTURE_DIR+'/sample-mobile.png',fullPage:true});
   await page.setViewportSize({width:1280,height:900});
 
   // Deleting the sample uses the guarded erasure and returns to the workspace list.
+  await openSampleTools();
+  await page.getByRole('button',{name:'Delete sample',exact:true}).click();
+  await page.getByRole('button',{name:'Members',exact:true}).click();
+  await page.getByRole('button',{name:'Records',exact:true}).click();
+  assert.equal(await page.getByRole('button',{name:'Delete sample permanently',exact:true}).count(),0,'Leaving Records cancels deletion confirmation');
   await page.getByRole('button',{name:'Delete sample',exact:true}).click();
   await page.getByRole('button',{name:'Delete sample permanently',exact:true}).click();
-  await page.getByText('Sample workspace deleted.').waitFor();
+  await page.getByText('Sample workspace erasure queued.').waitFor();
   await page.getByRole('heading',{name:'Workspaces',exact:true}).waitFor();
   assert.equal(erased,true);
   assert.deepEqual(errors,[]);

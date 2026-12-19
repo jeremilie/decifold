@@ -339,17 +339,21 @@ textarea { min-height: 78px; resize: vertical; }
 .workspace-search { display: flex; align-items: center; gap: 15px; margin-left: auto; border-color: var(--rule); font-size: calc(13px * var(--text-scale,1)); }
 kbd { color: var(--sub); font: 400 calc(11px * var(--text-scale,1))/1.3 system-ui, sans-serif; }
 .command-dialog { width: min(548px, calc(100% - 24px)); max-height: min(590px, 78dvh); padding: 0; border: 1px solid var(--control); border-radius: 11px; background: var(--paper); color: var(--ink); box-shadow: 0 12px 36px #21253121; }
+.command-dialog[open] { display: flex; flex-direction: column; overflow: hidden; }
 .command-dialog::backdrop { background: #25283b37; }
-.command-input { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-bottom: 1px solid var(--rule); }
-.command-input input { flex: 1; min-width: 0; min-height: 40px; padding: 4px 0; border: 0; outline-offset: 0; }
+.command-input { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-bottom: 1px solid var(--rule); }
+.command-input input { flex: 1; min-width: 0; min-height: 40px; padding: 4px; border: 0; outline-offset: 0; }
 .command-input button { min-height: 26px; padding: 3px 6px; font-size: calc(11px * var(--text-scale,1)); }
-.command-results { max-height: min(446px, 55dvh); overflow: auto; padding: 5px 8px 9px; }
+.command-results { flex: 1 1 auto; min-height: 0; max-height: min(446px, 55dvh); overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: var(--control) transparent; padding: 5px 8px 9px; }
+.command-results::-webkit-scrollbar { width: 6px; }
+.command-results::-webkit-scrollbar-thumb { background: var(--control); border-radius: 3px; }
+.command-results::-webkit-scrollbar-track { background: transparent; }
 .command-results h3 { margin: 9px 6px 4px; color: var(--sub); font-size: calc(12px * var(--text-scale,1)); }
 .command-results > p { margin: 9px 6px; }
 .command-option { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 6px; border-color: transparent; text-align: left; }
 .command-option small { flex: none; font-size: calc(11px * var(--text-scale,1)); }
 .command-option[data-highlight="true"] { background: var(--wash); }
-.command-feedback { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.command-feedback { position: absolute; inset: 0 auto auto 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .relationship-actions { display: flex; flex-wrap: wrap; gap: 4px; }
 .relationship-actions button { min-height: 27px; padding: 3px 6px; color: var(--sub); font-size: calc(12px * var(--text-scale,1)); }
 .record-picker { margin: 0 0 10px; }
@@ -1270,7 +1274,7 @@ button.primary:hover { border-color: var(--primary-hover); background: var(--pri
 :root[data-theme=dark] .status.error { background: #2a1513; color: #ffb4a8; }
 :root[data-theme=dark] .callout[data-tone=amber], :root[data-theme=dark] .record-view td[data-tone=amber] { background: #241c10; color: #f5c77e; border-color: #43351b; }
 :root[data-theme=dark] .record-view td.diff-new { background: var(--wash); color: var(--ink); }
-:root[data-theme=dark] .state-badge { background: color-mix(in srgb, var(--state-color,#9b9ba4) 15%, #18181b); border-color: color-mix(in srgb, var(--state-color,#9b9ba4) 32%, #18181b); color: color-mix(in srgb, var(--state-color,#9b9ba4) 55%, white); }
+:root[data-theme=dark] .state-badge { color: color-mix(in srgb, var(--state-color,#9b9ba4) 55%, white); }
 :root[data-theme=dark] .force-node .force-node-dot { outline-color: #2e2e34; background: color-mix(in srgb, var(--entity) 18%, #18181b); box-shadow: none; }
 :root[data-theme=dark] .force-node:is([aria-pressed=true],.highlighted) .force-node-dot { background: color-mix(in srgb, var(--entity) 28%, #18181b); box-shadow: 0 0 0 6px color-mix(in srgb, var(--entity) 14%, transparent); }
 :root[data-theme=dark] .force-node.portal .force-node-dot, :root[data-theme=dark] .force-node.portal:is(:hover,[aria-pressed=true],.highlighted) .force-node-dot { background: color-mix(in srgb, var(--entity) 22%, #18181b); }
@@ -1314,7 +1318,7 @@ button.primary:hover { border-color: var(--primary-hover); background: var(--pri
 :root:not([data-theme]) .status.error { background: #2a1513; color: #ffb4a8; }
 :root:not([data-theme]) .callout[data-tone=amber], :root:not([data-theme]) .record-view td[data-tone=amber] { background: #241c10; color: #f5c77e; border-color: #43351b; }
 :root:not([data-theme]) .record-view td.diff-new { background: var(--wash); color: var(--ink); }
-:root:not([data-theme]) .state-badge { background: color-mix(in srgb, var(--state-color,#9b9ba4) 15%, #18181b); border-color: color-mix(in srgb, var(--state-color,#9b9ba4) 32%, #18181b); color: color-mix(in srgb, var(--state-color,#9b9ba4) 55%, white); }
+:root:not([data-theme]) .state-badge { color: color-mix(in srgb, var(--state-color,#9b9ba4) 55%, white); }
 :root:not([data-theme]) .force-node .force-node-dot { outline-color: #2e2e34; background: color-mix(in srgb, var(--entity) 18%, #18181b); box-shadow: none; }
 :root:not([data-theme]) .force-node:is([aria-pressed=true],.highlighted) .force-node-dot { background: color-mix(in srgb, var(--entity) 28%, #18181b); box-shadow: 0 0 0 6px color-mix(in srgb, var(--entity) 14%, transparent); }
 :root:not([data-theme]) .force-node.portal .force-node-dot, :root:not([data-theme]) .force-node.portal:is(:hover,[aria-pressed=true],.highlighted) .force-node-dot { background: color-mix(in srgb, var(--entity) 22%, #18181b); }
@@ -1378,3 +1382,137 @@ button.primary:hover { border-color: var(--primary-hover); background: var(--pri
 .sample-step-state { color: var(--sub); font-size: calc(12px * var(--text-scale,1)); }
 .sample-offer { border: 1px solid var(--rule); border-radius: 12px; padding: 16px; }
 .sample-offer > button { margin-top: 6px; }
+
+/* UI-10 polish pass: sentence-case labels, quiet status, list-style menus. Variables only, so themes and density still apply. */
+.workspace-nav .nav-main::before { content: 'Workspace'; padding: 0 12px 8px; color: var(--faint); font-family: inherit; font-size: calc(12px * var(--text-scale,1)); font-weight: 500; letter-spacing: 0; text-transform: none; }
+.inspector-kind, .inspector-properties dt, .inspector-section h3, .appearance-label, .register-heading h2, .record-eyebrow {
+  font-family: inherit; font-size: calc(12px * var(--text-scale,1)); font-weight: 500; line-height: 1.5; letter-spacing: 0; text-transform: none; color: var(--sub);
+}
+.inspector-kind { margin-bottom: 8px; }
+.inspector-properties > * { min-height: 36px; padding-block: 6px; }
+.inspector-properties dt { align-self: center; }
+.force-edge-label { border-radius: 6px; box-shadow: none; font-family: inherit; font-size: calc(11px * var(--text-scale,1)); letter-spacing: 0; text-transform: none; }
+.state-badge { min-height: 20px; padding: 0; border-color: transparent; background: transparent; font-weight: 500; }
+.register-meta .state-badge { min-height: 18px; padding: 0; }
+.graph-display > .map-connections { gap: 2px; padding: 6px; }
+.graph-display .map-connections button { position: relative; justify-content: flex-start; gap: 8px; min-height: 32px; padding: 6px 10px 6px 32px; border-color: transparent; background: transparent; font-weight: 400; box-shadow: none; }
+.graph-display .map-connections button:hover { background: var(--hover); }
+.graph-display .map-connections button::before { position: absolute; left: 8px; top: 50%; width: 16px; transform: translateY(-50%); text-align: center; }
+:root:is([data-theme],:not([data-theme])) .graph-display .map-connections button[aria-pressed=true] { border-color: transparent; background: transparent; color: var(--ink); }
+:root:is([data-theme],:not([data-theme])) .graph-display .map-connections button[aria-pressed=true]:hover, :root:is([data-theme],:not([data-theme])) .graph-display .map-connections button:hover { background: var(--hover); }
+.graph-display .map-connections button[aria-pressed=true]::before { content: '✓'; }
+.graph-display .map-connections button[aria-pressed=true]::after { content: none; }
+.sample-banner { border-left-width: 1px; border-left-color: var(--rule); }
+@media (max-width:760px) {
+  .graph-display > .map-connections, .register-options-menu { position: fixed; top: auto; left: 16px; right: 16px; width: auto; max-width: none; }
+}
+
+/* UI-10 consistency pass across every screen. */
+/* Small controls keep normal tracking; checkboxes are checkbox-sized and use the accent. */
+button, input, select, textarea, summary { letter-spacing: 0; }
+input[type=checkbox]:not(.switch), input[type=radio] { width: 16px; height: 16px; min-height: 0; margin: 0; padding: 0; accent-color: var(--accent); }
+.form-grid .field:has(> input[type=checkbox]:not(.switch)) { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: 8px; align-self: end; min-height: 38px; }
+/* Selection is a surface step, without the accent stripe. */
+.register-row.is-selected { box-shadow: none; }
+/* Counts are quiet figures, not pills. */
+.register-count { min-width: 0; padding: 0; background: transparent; color: var(--faint); font-family: ui-monospace,SFMono-Regular,Menlo,monospace; font-size: calc(12px * var(--text-scale,1)); font-weight: 400; }
+/* Inspector quick actions sit on one aligned row. */
+.node-context-actions { align-items: center; gap: 4px 16px; margin-bottom: 16px; }
+.node-context-actions button.link, .node-context-actions .connect-record { min-height: 32px; margin: 0; padding: 0; border: 0; background: none; color: var(--ink); font-size: calc(13px * var(--text-scale,1)); font-weight: 500; }
+.node-context-actions .connect-record { gap: 6px; }
+/* Command search: the dialog frame is the field, so the input needs no second ring. */
+
+.command-input input:focus-visible { outline: none; }
+.command-input:focus-within { border-bottom-color: var(--control); }
+/* Inbox: title and refresh share a row; notification actions share one style. */
+.inbox-view .record-header { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; column-gap: 16px; }
+.inbox-view .record-header .record-toolbar { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; }
+.inbox-view .record-header .record-toolbar button { border-color: var(--control); color: var(--ink); }
+.notification { gap: 16px; padding: 12px 0; }
+.notification .register-main { flex: 1; min-width: 0; }
+.notification button.link, .notification button.subtle { min-height: 32px; padding: 0; border: 0; background: none; font-size: calc(13px * var(--text-scale,1)); font-weight: 500; }
+.notification button.link { color: var(--ink); }
+.notification button.subtle { color: var(--sub); }
+/* Audit dates stay on one line. */
+.table-scroll td:first-child { white-space: nowrap; }
+/* Workspace chooser: one left edge, one column, clear order. */
+.workspace-chooser { width: min(720px, 100%); padding: 40px 32px 48px; }
+.workspace-chooser > h1 { margin: 0 0 24px; }
+.workspace-chooser > .surface, .workspace-chooser > .composer-trigger { margin: 0 0 24px; padding: 0; border: 0; background: none; }
+.workspace-chooser > .surface > h2 { margin: 0 0 8px; color: var(--sub); font-size: calc(12px * var(--text-scale,1)); font-weight: 500; }
+.workspace-chooser > .surface .row { margin: 0 0 8px; padding: 0; border: 0; }
+.workspace-chooser > .surface .row > button { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 48px; padding: 0 16px; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); font-weight: 500; text-align: left; }
+/* The hint is visual only: the empty alternative text keeps it out of the button's accessible name. */
+.workspace-chooser > .surface .row > button::after { content: 'Open' / ''; color: var(--sub); font-weight: 400; }
+.workspace-chooser > .surface .row > button:hover { background: var(--hover); }
+.workspace-chooser > .sample-offer { display: grid; gap: 12px; padding: 24px; border: 1px solid var(--rule); border-radius: 12px; }
+.workspace-chooser > .sample-offer > h2 { margin: 0; color: var(--ink); font-size: calc(18px * var(--text-scale,1)); font-weight: 600; }
+.workspace-chooser > .sample-offer > p { margin: 0; max-width: 64ch; }
+.workspace-chooser > .sample-offer > button { justify-self: start; margin-top: 4px; }
+/* Between 761 and 1030 px the app uses the top bar, as the navigation already does. */
+@media (max-width: 1030px) {
+  .frame.has-workspace { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr); }
+  .workspace-sidebar { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 8px 12px; padding: 12px 16px; border-right: 0; border-bottom: 1px solid var(--rule); }
+  .workspace-sidebar .workspace-identity { margin: 0; padding: 0; }
+  .workspace-sidebar .workspace-search { width: auto; }
+  .workspace-sidebar .nav-mobile { display: block; grid-column: 1 / -1; min-height: 36px; margin: 0; }
+}
+@media (max-width: 760px) {
+  .notification { flex-wrap: wrap; row-gap: 4px; }
+  .notification .register-main { flex-basis: 100%; }
+  .workspace-chooser { padding: 24px 16px 40px; }
+}
+
+/* UI-10: states found in the second capture (Filters, Portals, notices, dialogs). */
+.map-filters .bar, .graph-display > .map-connections, .map-add-menu, .register-options-menu {
+  max-height: min(70dvh, 560px); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin;
+}
+.map-filters .bar { width: 224px; gap: 12px; padding: 12px; border-radius: 10px; }
+@media (max-width: 760px) {
+  .map-filters .bar { position: fixed; inset: auto 16px auto 16px; width: auto; max-height: max(120px, 100dvh - 250px); }
+}
+@media (max-height: 480px) {
+  .map-filters .bar, .graph-display > .map-connections, .map-add-menu, .register-options-menu {
+    position: fixed; inset: auto 12px 12px; width: auto; max-height: 48dvh; margin: 0;
+  }
+}
+.map-filters .filter-field { display: grid; gap: 4px; }
+.map-filters .filter-field > span { color: var(--sub); font-size: calc(12px * var(--text-scale,1)); font-weight: 500; }
+.map-filters .filter-field > select { width: 100%; min-height: 32px; }
+.map-filters .bar .composer-trigger { margin: 0; }
+.map-filters .bar .composer-trigger > button { width: 100%; min-height: 32px; justify-content: flex-start; padding: 0 8px; border: 0; background: none; color: var(--ink); font-weight: 500; }
+.map-filters .bar .filter-field + .composer-trigger { padding-top: 8px; border-top: 1px solid var(--rule); }
+.map-filters .bar .composer-trigger > button { text-align: left; }
+.map-filters .bar .composer-trigger > button:hover { background: var(--hover); }
+/* An empty canvas keeps the canvas height; the message sits where the records would. */
+.map-board > .map-empty { display: grid; place-items: center; min-height: max(440px, calc(100dvh - 240px)); padding: 32px 16px; background: var(--map-ground, var(--wash)); text-align: center; }
+/* Notices are a quiet surface, without the accent stripe. */
+.status { border-left: 0; border-radius: 0; }
+.graph-shell > .status, .shell > .status { padding: 8px 16px; border-bottom: 1px solid var(--rule); }
+.status.error { border: 1px solid currentColor; border-radius: 8px; }
+/* Fields in a row line up at the top, whatever the length of their labels. */
+.form-grid { align-items: start; }
+.form-grid .field > :is(input:not([type=checkbox]):not([type=radio]):not([type=range]), select:not([multiple])) { height: 38px; }
+
+/* UI-10 spacing pass: one rhythm for stacked blocks and button groups (from the spacing audit). */
+/* Button groups: 8px between buttons and between wrapped rows. */
+:is(.inspector-actions, .record-toolbar, .relationship-actions, .button-group, .screen-actions, .record-badges) { gap: 8px; }
+.button-group { display: flex; flex-wrap: wrap; align-items: center; margin: 12px 0 0; }
+/* Blocks stacked in the inspector and inside cards are 12px apart. */
+/* :is(*, .surface:not(.proposal-view)) lifts these above the older card margin rules. */
+:root .inspector-content > * + :is(.surface, section, .inspector-section, details, .composer-trigger, .surface:not(.proposal-view)),
+:root .inspector-content > :is(.surface, section, .inspector-section, .surface:not(.proposal-view)) + *,
+:root .inspector-content > :is(p, .note, .muted) + :is(button, .surface:not(.proposal-view)),
+:root .inspector-content > button + :is(*, .surface:not(.proposal-view)) { margin-top: 12px; }
+/* A card heading sits 12px above its content. */
+.surface > h2:first-child, .inspector-section > h3:first-child { margin-bottom: 12px; }
+/* Relationship rows: title, kind, then the actions 8px below. */
+.inspector-content .row:has(.relationship-kind) { display: grid; gap: 4px; padding: 12px 0; }
+.relationship-actions { margin-top: 4px; }
+.relationship-actions button { min-height: 28px; padding: 4px 8px; }
+/* Impact chains and page actions breathe when they wrap. */
+.impact-path { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.record-header .record-toolbar { row-gap: 8px; }
+.surface > h2 + .row:has(.relationship-kind) { padding-top: 0; }
+/* Relationships tab: "Connect from here" follows the quick actions on their left edge and in their style. */
+.inspector-content > .connect-record { min-height: 32px; margin: -8px 0 8px; padding: 0; border: 0; background: none; color: var(--ink); font-size: calc(13px * var(--text-scale,1)); font-weight: 500; gap: 6px; }

@@ -1,7 +1,4 @@
 {
-  "package_version": "0.4.1",
-  "canonical_revision": "24c8ea1",
-  "runtime_source_revision": "24c8ea1",
   "scope": "Tracked runtime source, assets, manifest, package lock and synthetic tests; public-facing documentation. No private history, knowledge, credentials, registration ID, exports, recordings or raw evidence.",
   "documentation_adjustments": [
     "README.md",
@@ -12,11 +9,11 @@
   "files_sha256": {
     ".gitignore": "5d230f4592c3dbe028b68dc98afe4bd3c01065e3f94d3e9651100398e7b61bc3",
     "DEPENDENCY-LICENSES.json": "d86e1b45e4be6df22b84e3fa50ccc91c4fd884fc8094c8e4c042c525dd214fb6",
-    "README.md": "53cddf5ea222820e3ffcb902c6c6d228e53519976d492c98a6959e0e8ea40350",
+    "README.md": "c5f0acf12931b82d41fb5017497b42261b90758949c28565ff57a4b1d480bbf8",
     "THIRD-PARTY-NOTICES.md": "d7af441e2b7f1e00348215a8a986665e926631d6c44a62036acecd21772328f7",
     "manifest.yml": "ac3a0d34888fbf548a21f17fbf8df05d415c0566ad36e27e4130a33c38d79939",
-    "package-lock.json": "16911394dfe2b47561998bde602059b82d88a7e74c354f8b147979e7d32cbc8c",
-    "package.json": "55a618599987ee3df0a0acd25bc461ff79c5dfdfd3b9894dfee934de865b3369",
+    "package-lock.json": "c2aff0a35900469a0aee288ba0fbf44c4c4aff120cb17702278278443d172639",
+    "package.json": "41a3a6e2540f27aaa613c85228ee68b07d49f632e7baaca939faf9eabab04dca",
     "src/access.ts": "c72fbe4c602942425cc75c39ddfb57d5ea20b96522b3b98966afb1c7e5b8f0a7",
     "src/analysis.ts": "640bb2c0ddcb67dca24689205ff1b932defa4912058eb1ef5ff91db886008d35",
     "src/assistant.ts": "f9c39301b04d14a04d8a994f078b686f9f05e94d00b5d31169815ffeeecc3bd9",
@@ -98,5 +95,6 @@
     "test/setup.test.mjs": "9a5451f7da3e39663875b9bfc0d4107cf7365dbc604bba0ec4f39b32da614b7a",
     "tsconfig.json": "d7cd3bf979f20d815f5dccb7bba022c04131a2a6d571704ee0c75270ca173dc7",
     "TUTORIAL.md": "2eb670c583dc15ab20e4aadfc513e6f6726816296627c37188db6f7d54749203"
-  }
+  },
+  "release": "Initial public release"
 }

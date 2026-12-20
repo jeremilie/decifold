@@ -1368,20 +1368,6 @@ button.primary:hover { border-color: var(--primary-hover); background: var(--pri
 .jira-controls > form.surface { margin: 0; }
 .audit-actions { margin-top: 12px; }
 /* Optional fictional sample workspace (ADR-0007): a quiet label and a guided tour, no new colors. */
-.sample-banner { display: grid; gap: 10px; margin: 12px var(--gutter) 0; padding: 10px 14px; border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 10px; background: var(--paper); }
-.sample-banner-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
-.sample-banner-text { display: grid; gap: 2px; min-width: 0; flex: 1 1 320px; font-size: calc(13px * var(--text-scale,1)); }
-.sample-banner-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.sample-banner-actions button { min-height: 32px; padding: 5px 11px; font-size: calc(13px * var(--text-scale,1)); }
-.sample-steps { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; counter-reset: sample-step; }
-.sample-steps li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 9px 0; border-top: 1px solid var(--rule); counter-increment: sample-step; }
-.sample-steps li::before { content: counter(sample-step); display: inline-grid; flex: none; place-items: center; width: 22px; height: 22px; border: 1px solid var(--control); border-radius: 50%; color: var(--sub); font-size: calc(11px * var(--text-scale,1)); }
-.sample-steps li.is-done::before { content: '✓'; border-color: var(--accent); color: var(--accent); }
-.sample-step-text { display: grid; flex: 1 1 260px; gap: 1px; min-width: 0; font-size: calc(13px * var(--text-scale,1)); }
-.sample-steps button { min-height: 30px; padding: 4px 10px; font-size: calc(12px * var(--text-scale,1)); }
-.sample-step-state { color: var(--sub); font-size: calc(12px * var(--text-scale,1)); }
-.sample-offer { border: 1px solid var(--rule); border-radius: 12px; padding: 16px; }
-.sample-offer > button { margin-top: 6px; }
 
 /* UI-10 polish pass: sentence-case labels, quiet status, list-style menus. Variables only, so themes and density still apply. */
 .workspace-nav .nav-main::before { content: 'Workspace'; padding: 0 12px 8px; color: var(--faint); font-family: inherit; font-size: calc(12px * var(--text-scale,1)); font-weight: 500; letter-spacing: 0; text-transform: none; }
@@ -1402,7 +1388,6 @@ button.primary:hover { border-color: var(--primary-hover); background: var(--pri
 :root:is([data-theme],:not([data-theme])) .graph-display .map-connections button[aria-pressed=true]:hover, :root:is([data-theme],:not([data-theme])) .graph-display .map-connections button:hover { background: var(--hover); }
 .graph-display .map-connections button[aria-pressed=true]::before { content: '✓'; }
 .graph-display .map-connections button[aria-pressed=true]::after { content: none; }
-.sample-banner { border-left-width: 1px; border-left-color: var(--rule); }
 @media (max-width:760px) {
   .graph-display > .map-connections, .register-options-menu { position: fixed; top: auto; left: 16px; right: 16px; width: auto; max-width: none; }
 }
@@ -1445,10 +1430,6 @@ input[type=checkbox]:not(.switch), input[type=radio] { width: 16px; height: 16px
 /* The hint is visual only: the empty alternative text keeps it out of the button's accessible name. */
 .workspace-chooser > .surface .row > button::after { content: 'Open' / ''; color: var(--sub); font-weight: 400; }
 .workspace-chooser > .surface .row > button:hover { background: var(--hover); }
-.workspace-chooser > .sample-offer { display: grid; gap: 12px; padding: 24px; border: 1px solid var(--rule); border-radius: 12px; }
-.workspace-chooser > .sample-offer > h2 { margin: 0; color: var(--ink); font-size: calc(18px * var(--text-scale,1)); font-weight: 600; }
-.workspace-chooser > .sample-offer > p { margin: 0; max-width: 64ch; }
-.workspace-chooser > .sample-offer > button { justify-self: start; margin-top: 4px; }
 /* Between 761 and 1030 px the app uses the top bar, as the navigation already does. */
 @media (max-width: 1030px) {
   .frame.has-workspace { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr); }

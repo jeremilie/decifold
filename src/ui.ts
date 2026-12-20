@@ -155,7 +155,7 @@ async function refresh() {
   }
 }
 async function go(workspace:string) {
-  sampleDeleteArmed=false;currentPortal='';actionFilter='';decisionFilter='';proposalFilter='';mine=false;resetRecordOrders();
+  currentPortal='';actionFilter='';decisionFilter='';proposalFilter='';mine=false;resetRecordOrders();
   planningOpen=false;settingsSection='';adminSection='';accessDraft=null;
   model=null;project=workspace;linkSource='';linkTarget='';editingLink='';focused=false;resetGraphView();selected='';initiative='';report=null;sourceDraft=null;scenario=null;plan=null;historyAudit=null;auditCursor=null;auditPrevious=[];nextAudit=null;clearJiraStatuses();clearProfiles();await refresh();
   if(model)currentPortal=entryPortal(model);
@@ -318,50 +318,6 @@ function workspacePage() {
   if(!workspaces.length)select.append(sub('Workspaces appear here after you are added as a member.'));
   const create=canCreate?[form('Create a workspace',[field('title','Workspace name',{value:'Organization'})],data=>run(async()=>go(await call<string>('createWorkspace',data))),'Create workspace')]:[];
   return [select,...create];
-}
-let sampleGuide=false;
-let sampleDeleteArmed=false;
-/** Labels a fictional sample workspace and guides one person through the full decision lifecycle. */
-function sampleBanner(s:Model):HTMLElement {
-  const info=s.collaboration.sample!;
-  const proposal=s.proposals[info.tour.proposal];
-  const steps:{title:string;text:string;done?:boolean;label:string;go:()=>unknown}[]=[
-    {title:'Explore the organization',text:'Product › Mobile app, Go-to-market and a Finance Portal restricted to two people, each with its own decision map.',label:'Open map',go:()=>change('Graph')},
-    {title:'Read why a decision was made',text:'Spring launch date has two published versions, the rationale for each, and an alternative closed as not selected.',label:'Open decision',go:()=>change('Decisions',info.tour.decision)},
-    {title:'Review a proposal assigned to you',text:'Maya Chen (sample) proposes moving the launch. You are the designated independent reviewer: check the changes and impact, then approve, request changes or reject.',
-      done:Boolean(proposal&&(proposal.approved.includes(s.actor)||proposal.state==='APPLIED'||proposal.reviews?.some(r=>r.actor===s.actor))),label:'Open proposal',go:()=>openProposalRecord(info.tour.proposal)},
-    {title:'Publish it and see the ripple effect',text:'After approval, publish the new version. Linked work is asked to reassess, and the impact report shows the affected actions, milestone and rules.',
-      done:proposal?.state==='APPLIED',label:'Open proposal',go:()=>openProposalRecord(info.tour.proposal)},
-    {title:'Propose a change yourself',text:'Propose a new Spring campaign budget. It waits for a fictional reviewer, who never acts: decifold never lets you approve your own proposal. In a real workspace, a colleague reviews it.',
-      done:Object.values(s.proposals).some(p=>p.author===s.actor),label:'Open budget',go:()=>change('Decisions',info.tour.budget)},
-    {title:'Connect the work to Jira',text:'Create or link a Jira issue for Prepare launch campaign with your own Jira access. The issue’s Decision panel then shows why the work exists.',
-      done:Boolean(s.actions[info.tour.action]?.jira),label:'Open action',go:()=>change('Actions',info.tour.action)},
-    ...(rovoEnabled?[{title:'Ask Rovo',text:'Ask the Decifold agent what changing the launch date would affect.',label:'Ask Decifold',
-      go:()=>run(()=>rovo.open({type:'forge',agentKey:'decifold-agent',agentName:'Decifold',prompt:'What would changing the Spring launch date affect?'}))}]:[]),
-  ];
-  const tracked=steps.filter(step=>step.done!==undefined);
-  const admin=s.members[s.actor]==='admin';
-  const remove=!admin?[]:sampleDeleteArmed?[
-    button('Delete sample permanently',()=>run(async()=>{
-      await call('privacyErase',{workspace:s.id,confirmation:`ERASE ${s.title}`,revision:s.revision});
-      sampleDeleteArmed=false;sampleGuide=false;project='';model=null;clearSource();clearJiraStatuses();clearProfiles();await loadWorkspaces();
-    },'Sample workspace erasure queued.'),'danger'),
-    button('Cancel',()=>{sampleDeleteArmed=false;render();})]:
-    [button('Delete sample',()=>{sampleDeleteArmed=true;render();})];
-  const banner=elem('section',{className:'sample-banner'},
-    elem('div',{className:'sample-banner-head'},
-      elem('div',{className:'sample-banner-text'},elem('strong',{text:'Sample workspace'}),
-        elem('span',{className:'muted',text:'Northwind Outdoor and everyone marked “(sample)” are fictional. What you do here is real and recorded in this workspace’s history.'})),
-      elem('div',{className:'sample-banner-actions'},
-        button(sampleGuide?'Hide guide':`Guided tour · ${tracked.filter(step=>step.done).length} of ${tracked.length}`,()=>{sampleGuide=!sampleGuide;render();}),...remove)));
-  banner.setAttribute('aria-label','Sample workspace');
-  if(sampleGuide)banner.append(elem('ol',{className:'sample-steps'},...steps.map(step=>{
-    const item=elem('li',{className:step.done?'is-done':''},
-      elem('div',{className:'sample-step-text'},elem('strong',{text:step.title}),elem('span',{className:'muted',text:step.text})),
-      step.done?elem('span',{className:'sample-step-state',text:'Done'}):button(step.label,step.go));
-    return item;
-  })));
-  return banner;
 }
 function meetingIntake(meeting:Workspace['meetings'][string],editor:boolean) {
   const panel=box('Source review',sub('Review suggested records before creating anything. Confluence text appears only in this preview.'));
@@ -2772,14 +2728,12 @@ function governanceSection(s:Model):Node[] {
   return content;
 }
 function recordsSection(s:Model):Node[] {
-  const content:Node[]=[...(s.collaboration.sample?[sampleBanner(s)]:[]),settingGroup('Archive records','Archived records leave the map and registers; their history is kept.',
+  const content:Node[]=[settingGroup('Archive records','Archived records leave the map and registers; their history is kept.',
     form('Archive record',[optionField('id','Record',options({...s.actions,...s.decisions,...s.meetings,...s.milestones,...s.collaboration.documents},true)),
       field('reason','Reason')],data=>write('archive',data)))];
   const archived=Object.values(portalInfo(s).nodes).filter(portal=>portal.archived&&portalAccess(s,s.actor,portal.id,true));
   content.push(settingGroup('Archived Portals','',...(archived.length?archived.map(portal=>elem('div',{className:'linked-row'},
     label(portal.title),button('Restore',()=>write('portalUpdate',{record:portal.id,archived:false}),'subtle'))):[sub('No archived Portals.')])));
-  if(s.title==='CommitFlow P0 Live Verification'&&!s.collaboration.retiredRecords?.length)
-    content.push(settingGroup('Workspace maintenance','',button('Archive obsolete samples',()=>write('retireVerificationRecords',{}))));
   const legacy=Object.values(s.collaboration.departments??{});
   if(legacy.length)content.push(settingGroup('Retired departments','Departments were labels only and never controlled access. They are kept for history; use Portals to organize teams.',
     ...legacy.map(team=>elem('div',{className:'linked-row'},label(team.title),elem('span',{className:'member-meta',text:`${team.members.length} ${team.members.length===1?'member':'members'}`})))));
@@ -2865,7 +2819,7 @@ function commandSearch(s:Model) {
   return {trigger,dialog};
 }
 function render() {
-  if(tab!=='Administration'||adminSection!=='records')sampleDeleteArmed=false;
+
   const mark=elem('img',{className:'mark'});
   mark.src='./brand/decifold-symbol.svg';mark.alt='';
   mark.setAttribute('aria-hidden','true');
